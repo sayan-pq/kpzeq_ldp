@@ -46,7 +46,11 @@ def read_rows():
             raise ValueError(f"Bad prerequisites for {key}: {deps}")
         if any(nodes[dep]["status"] in {"refuted", "review"} for dep in deps):
             raise ValueError(f"{key} relies on a disputed display")
-    list(TopologicalSorter(edges).static_order())
+    for key in TopologicalSorter(edges).static_order():
+        if nodes[key]["status"] in {"proved", "refuted"}:
+            missing = [dep for dep in edges[key] if nodes[dep]["status"] != "proved"]
+            if missing:
+                raise ValueError(f"Unproved prerequisites of {key}: {missing}")
     expected = {f"{s}.{i}" for s, last in enumerate((16, 25, 16, 33, 4), 1)
                 for i in range(1, last + 1)} | {"1.6-int"}
     seen = set()

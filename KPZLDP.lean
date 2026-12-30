@@ -1,5 +1,6 @@
 module
 
+public import KPZLDP.ProductOutside
 public import KPZLDP.Proxy
 public import KPZLDP.SharpCutoff
 public import KPZLDP.Printed

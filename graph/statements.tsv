@@ -63,7 +63,7 @@ lemma4_4	13	4.8 4.9 4.12	proved	lemma4_4_checked	lemma2_1 wedgeExpansion minorDi
 minorDifferentiation	13–14	4.13 4.14	proved	minorDifferentiation_checked	lemma2_1 kernelOperators fixedPointBound traceFormulas	Differentiate each minor
 proposition4_5	14	4.6 4.15 4.16	proved	proposition4_5_checked	proposition4_2 spectralExpansion lemma4_1 lemma4_4 multinomialSum summationBound	Proposition 4.5 · derivative series
 spectralExpansion	14	4.17 4.18	proved	spectralExpansion_checked	kernelOperators traceFormulas lemma4_4 fixedPointBound	Eigenbasis expansion
-eq4_19Printed	15	4.19	review		proposition4_5	Printed product of integrals
+eq4_19Printed	15	4.19	refuted	eq4_19_refuted	fredholmInput spectralExpansion traceSplit lemma3_1 multinomialSum	Printed product of integrals
 integratedBound	15	4.19 2.6	proved	integratedBound_checked	proposition4_5 proposition4_6	Integrate the product
 proposition4_6	15	4.20	proved	proposition4_6_checked	exponentialReduction lemma4_1 exponentCases exponentGaps	Proposition 4.6 · product bound
 exponentialReduction	15	4.21-4.24	proved	exponentialReduction_checked	lemma4_1	Change variables to σ

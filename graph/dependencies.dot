@@ -66,7 +66,7 @@ digraph DasTsai {
   "minorDifferentiation" [label="Differentiate each minor\n4.13, 4.14  ·  proved", tooltip="KPZLDP.minorDifferentiation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "proposition4_5" [label="Proposition 4.5 · derivative series\n4.6, 4.15, 4.16  ·  proved", tooltip="KPZLDP.proposition4_5", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "spectralExpansion" [label="Eigenbasis expansion\n4.17, 4.18  ·  proved", tooltip="KPZLDP.spectralExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq4_19Printed" [label="Printed product of integrals\n4.19  ·  review", tooltip="KPZLDP.eq4_19Printed", fillcolor="#ffede0", color="#9e4813", fontcolor="#9e4813"];
+  "eq4_19Printed" [label="Printed product of integrals\n4.19  ·  refuted", tooltip="KPZLDP.eq4_19Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
   "integratedBound" [label="Integrate the product\n4.19, 2.6  ·  proved", tooltip="KPZLDP.integratedBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "proposition4_6" [label="Proposition 4.6 · product bound\n4.20  ·  proved", tooltip="KPZLDP.proposition4_6", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "exponentialReduction" [label="Change variables to σ\n4.21–4.24  ·  proved", tooltip="KPZLDP.exponentialReduction", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
@@ -231,7 +231,11 @@ digraph DasTsai {
   "traceFormulas" -> "spectralExpansion";
   "lemma4_4" -> "spectralExpansion";
   "fixedPointBound" -> "spectralExpansion";
-  "proposition4_5" -> "eq4_19Printed";
+  "fredholmInput" -> "eq4_19Printed";
+  "spectralExpansion" -> "eq4_19Printed";
+  "traceSplit" -> "eq4_19Printed";
+  "lemma3_1" -> "eq4_19Printed";
+  "multinomialSum" -> "eq4_19Printed";
   "proposition4_5" -> "integratedBound";
   "proposition4_6" -> "integratedBound";
   "exponentialReduction" -> "proposition4_6";

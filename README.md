@@ -1,8 +1,8 @@
 # Fractional moments of the Stochastic Heat Equation
 
-Lean 4 statements and proof dependencies for Sayan Das and Li-Cheng Tsai, [arXiv:1910.09271v2](https://arxiv.org/pdf/1910.09271v2), 7 August 2020.
+Lean 4 formalization and proof dependencies for Sayan Das and Li-Cheng Tsai, [arXiv:1910.09271v2](https://arxiv.org/pdf/1910.09271v2), 7 August 2020.
 
-**Lean verifies Theorem 1.2 and its uniform refinement 1.2(a)\*.** The [proofs](KPZLDP/Main.lean) have no remaining hypotheses. They give the positive fractional moment exponent p³/12 and the upper-tail exponent −4y³ᐟ²/3 for the full-space SHE with delta initial data. The argument uses the all-positive-time Fredholm identity, the leading and remainder estimates, and the Markov and exponential tilting bounds in §5. The strict-tail version, the fixed spatial point extension and the GUE limit also check.
+**Lean verifies Theorem 1.2 and its uniform refinement 1.2(a)\*.** The [proofs](KPZLDP/Main.lean) have no remaining hypotheses. They give the positive fractional moment exponent $p^3/12$ and the upper-tail exponent $-4y^{3/2}/3$ for the full-space SHE with delta initial data. The argument uses the all-positive-time Fredholm identity, the leading and remainder estimates, and the Markov and exponential tilting bounds in §5. The strict-tail version, the fixed spatial point extension and the GUE limit also check.
 
 - [Proof record and departures from the paper](PROOFS.md)
 - [Statement index with page, equation and Lean source links](graph/index.md)
@@ -36,22 +36,17 @@ open KPZLDP
 
 ## Reading the graph
 
-The 89 propositions cover the numbered results, including the starred refinement, the remarks, all 94 numbered displays plus (1.6-int), and supporting steps. Some displays are definitions or intermediate calculations grouped with their mathematical use. The graph has 159 hand-curated arrows from prerequisites to results. Arrows record the mathematical route, including repairs where required. For each checked reduction the graph script verifies the implication in Lean using its outstanding premises.
+The 89 propositions cover the numbered results, including the starred refinement, the remarks, all 94 numbered displays plus (1.6-int), and supporting steps. Some displays are definitions or intermediate calculations grouped with their mathematical use. The graph has 163 hand-curated arrows from prerequisites to results. Arrows record the mathematical route, including repairs where required. The graph checker verifies each witness in Lean. It rejects any proof or counterexample whose listed prerequisites include an unproved claim.
 
 | Label | Meaning |
 | --- | --- |
 | proved | Lean checks a proof of the proposition. |
-| reduction | Lean checks a proof conditional on the indicated premises. |
-| open | The proposition is defined and awaits a proof. |
 | cited | External mathematical input or background result. |
-| repair | Proposed replacement for a problematic step, with a proof still due. |
 | refuted | Lean checks a counterexample to the printed formulation. |
-| review | Printed proof display with an apparent discrepancy. |
-| heuristic | A precise interpretation of an informal or conjectural observation. |
 
 The default build also runs [Verification.Audit](Verification/Audit.lean). It checks the main and refined conclusions against the reference types without hypotheses. It scans every compiled declaration in the imported project modules, including private helpers, for placeholders, local axioms and unapproved axiom dependencies. Run it separately with `lake env lean Verification/Audit.lean`.
 
-The graph script checks declaration coverage, missing or duplicated edges, acyclicity, equation coverage, witness types and rendered node and edge counts. It audits the transitive axioms of the indexed propositions, their witnesses and the principal implications. The allowlist is `propext`, `Classical.choice` and `Quot.sound`. The script excludes refuted and review nodes as prerequisites. Proposition definitions introduce no proof assumptions into the library.
+The graph script checks declaration coverage, missing or duplicated edges, acyclicity, equation coverage, witness types and rendered node and edge counts. It audits the transitive axioms of the indexed propositions, their witnesses and the principal implications. The allowlist is `propext`, `Classical.choice` and `Quot.sound`. The script excludes refuted nodes as prerequisites. Proposition definitions introduce no proof assumptions into the library.
 
 ## Mathematical conventions
 
@@ -63,7 +58,7 @@ The graph script checks declaration coverage, missing or duplicated edges, acycl
 
 ## Source discrepancies
 
-The following six counterexamples compile in [Checks.lean](KPZLDP/Checks.lean), [Discussion.lean](KPZLDP/Discussion.lean), [Printed.lean](KPZLDP/Printed.lean) and [SquareRoot.lean](KPZLDP/SquareRoot.lean).
+Lean proves the negations of seven frozen formulations. The [index](graph/index.md) links to each proof. The main argument uses the separately named repairs already present in the frozen sources.
 
 | Printed claim | Issue | Route in the graph |
 | --- | --- | --- |
@@ -73,9 +68,13 @@ The following six counterexamples compile in [Checks.lean](KPZLDP/Checks.lean), 
 | (2.23) | With q = 4, t = b = 1, the exponential of the phase exceeds the proposed bound throughout [0,1). | The quadratic gap from (2.24) controls both regions. |
 | (3.5)–(3.6) | At n = 0, s = 1, s′ = 2 and t = 1, the printed integral is exactly half the positive trace norm. | `integralRemainder` uses coefficient 1. |
 | (4.5) | With t = 1 and σ = 0, the logistic factor makes the weighted integral strictly smaller. | The separate statement `traceSplit` uses an inequality. |
+| (4.19) | The [product of integrals](KPZLDP/ProductOutside.lean) contradicts the growth of the exterior generating function at short times. | The separate statement `integratedBound` integrates the product as required by Proposition 4.6. |
 
-One display still needs review. In (4.19), Proposition 4.6 controls the integral of the product, whereas the printed product is outside the integral. The graph also records the absolute weighted integrability required to exchange the series and the integral in §5.
+## Scope of verification
 
-## Remaining proof work
+Of 89 frozen propositions, **80 are proved**, **7 are refuted** and **2 are cited background claims**. The proofs include the [smoothed asymptotic](KPZLDP/Proxy.lean) and [Remark 2.4 with power 1](KPZLDP/SharpCutoff.lean).
 
-Of 89 frozen propositions, 80 have proofs and 6 have checked counterexamples. These proofs include the [smoothed asymptotic](KPZLDP/Proxy.lean) and [Remark 2.4 with power 1](KPZLDP/SharpCutoff.lean). The three outstanding items are the two cited background results `lowerTailSpeed` and `remark1_1` and the printed display `eq4_19Printed`. All are independent of the proofs of Theorem 1.2 and its refinement.
+Two external results remain statement-only. Neither is a premise of any proof.
+
+- [`lowerTailSpeed`](KPZLDP/Model.lean#L60) records the quadratic speed in (1.4) for the **lower** tail. The paper cites Tsai [68] and Cafasso–Claeys [8].
+- [`remark1_1`](KPZLDP/Discussion.lean#L24) records the Gaussian directed polymer comparison attributed to Ben-Ari [3]. The frozen statement specifies a particular simple-walk normalization.

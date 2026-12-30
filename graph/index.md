@@ -68,7 +68,7 @@ The page and equation numbers refer to [arXiv v2](https://arxiv.org/pdf/1910.092
 | Differentiate each minor | 13–14 | 4.13, 4.14 | [minorDifferentiation](../KPZLDP/Fredholm.lean#L125) | proved [minorDifferentiation_checked](../KPZLDP/SquareRoot.lean#L73) |
 | Proposition 4.5 · derivative series | 14 | 4.6, 4.15, 4.16 | [proposition4_5](../KPZLDP/Fredholm.lean#L152) | proved [proposition4_5_checked](../KPZLDP/Wedge.lean#L149) |
 | Eigenbasis expansion | 14 | 4.17, 4.18 | [spectralExpansion](../KPZLDP/Fredholm.lean#L143) | proved [spectralExpansion_checked](../KPZLDP/Wedge.lean#L148) |
-| Printed product of integrals | 15 | 4.19 | [eq4_19Printed](../KPZLDP/Higher.lean#L18) | review |
+| Printed product of integrals | 15 | 4.19 | [eq4_19Printed](../KPZLDP/Higher.lean#L18) | refuted [eq4_19_refuted](../KPZLDP/ProductOutside.lean#L59) |
 | Integrate the product | 15 | 4.19, 2.6 | [integratedBound](../KPZLDP/Higher.lean#L24) | proved [integratedBound_checked](../KPZLDP/Wedge.lean#L151) |
 | Proposition 4.6 · product bound | 15 | 4.20 | [proposition4_6](../KPZLDP/Higher.lean#L81) | proved [proposition4_6_checked](../KPZLDP/SquareRoot.lean#L91) |
 | Change variables to σ | 15 | 4.21–4.24 | [exponentialReduction](../KPZLDP/Higher.lean#L42) | proved [exponentialReduction_checked](../KPZLDP/SquareRoot.lean#L89) |
