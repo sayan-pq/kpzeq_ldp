@@ -1,0 +1,95 @@
+# Statement index
+
+The page and equation numbers refer to [arXiv v2](https://arxiv.org/pdf/1910.09271v2). Arrows in the [graph](dependencies.svg) run from prerequisites to results. See the [status key](../README.md#reading-the-graph).
+
+| Paper | Page | Equations | Lean proposition | Status and evidence |
+| --- | --- | --- | --- | --- |
+| Mild SHE | 1 | 1.1 | [mildEquation](../KPZLDP/Model.lean#L25) | proved [mildEquation_checked](../KPZLDP/Model.lean#L31) |
+| Delta initial condition | 1 | 1.3 | [deltaInitial](../KPZLDP/Checks.lean#L19) | proved [deltaInitial_checked](../KPZLDP/Checks.lean#L23) |
+| Uniqueness in chaos | 1 |  | [mildUniqueness](../KPZLDP/Checks.lean#L35) | proved [mildUniqueness_checked](../KPZLDP/Checks.lean#L46) |
+| Positive continuous version | 1 |  | [continuousVersion](../KPZLDP/Checks.lean#L26) | proved [continuousVersion_checked](../KPZLDP/Checks.lean#L30) |
+| Hopf–Cole positivity | 1 | 1.2 | [positiveSHE](../KPZLDP/Model.lean#L35) | proved [positiveSHE_checked](../KPZLDP/Checks.lean#L53) |
+| GUE fluctuation law | 2 |  | [gueLimit](../KPZLDP/Model.lean#L55) | cited |
+| Lower-tail speed | 2 | 1.4 | [lowerTailSpeed](../KPZLDP/Model.lean#L60) | cited |
+| Strict upper tail | 2 | 1.5 | [strictUpperTail](../KPZLDP/Model.lean#L65) | reduction [strict_of_closed](../KPZLDP/Corollaries.lean#L14) |
+| Remark 1.1 · Gaussian polymer | 2 |  | [remark1_1](../KPZLDP/Discussion.lean#L24) | cited |
+| Theorem 1.2 | 3 | 1.6, 1.7 | [theorem1_2](../KPZLDP/Model.lean#L75) | reduction [main_of_parts](../KPZLDP/Tilt.lean#L240) |
+| Theorem 1.2(a) · moments | 3 | 1.6 | [theorem1_2a](../KPZLDP/Model.lean#L69) | reduction [moments_of_star](../KPZLDP/Reductions.lean#L48) |
+| Theorem 1.2(b) · upper tail | 3 | 1.7 | [theorem1_2b](../KPZLDP/Model.lean#L73) | reduction [limit_of_bounds](../KPZLDP/Tail.lean#L97) |
+| Spatial shear identity | 3 |  | [spatialLaw](../KPZLDP/Model.lean#L82) | proved [spatialLaw_checked](../KPZLDP/Checks.lean#L61) |
+| Remark 1.3 · general x | 3 |  | [remark1_3](../KPZLDP/Model.lean#L86) | reduction [spatial_of_main](../KPZLDP/Corollaries.lean#L64) |
+| Integer moments | 3 | 1.6-int | [integerMoments](../KPZLDP/Model.lean#L77) | reduction [integerMoments_of_main](../KPZLDP/Model.lean#L79) |
+| Theorem 1.2(a)* · uniform bounds | 4 | 1.8, 1.9 | [theorem1_2aStar](../KPZLDP/Moments.lean#L119) | open |
+| SHE Laplace formula | 4 | 1.10, 1.11 | [fredholmInput](../KPZLDP/Fredholm.lean#L22) | cited |
+| Gumbel smoothing | 4–5 | 1.12, 1.13 | [smoothedIdentities](../KPZLDP/Fredholm.lean#L28) | open |
+| Smoothed exponential rate | 5 |  | [proxyAsymptotic](../KPZLDP/Discussion.lean#L36) | heuristic |
+| Rate solves the supremum problem | 5 | 1.14 | [variationalRate](../KPZLDP/Discussion.lean#L44) | open |
+| Printed signs | 5 | 1.15 | [eq1_15Printed](../KPZLDP/Discussion.lean#L50) | refuted [eq1_15_refuted](../KPZLDP/Discussion.lean#L52) |
+| Sufficient family with positive rate | 5 | 1.15 | [variationalFamily](../KPZLDP/Discussion.lean#L70) | repair |
+| Infinitely many rates | 5 | 1.14, 1.15 | [nonuniqueness](../KPZLDP/Discussion.lean#L66) | open |
+| Lemma 1.4 · literal endpoint | 5 | 1.16 | [lemma1_4](../KPZLDP/Model.lean#L112) | refuted [lemma1_4_refuted](../KPZLDP/Checks.lean#L118) |
+| Positive target exponent | 5 | 1.16 | [fractionalPositive](../KPZLDP/Model.lean#L118) | repair |
+| Finite SHE moments | 5–6 |  | [finiteMoments](../KPZLDP/Model.lean#L51) | proved [finiteMoments_checked](../KPZLDP/Checks.lean#L89) |
+| Truncation at one | 6 | 2.1, 2.2 | [truncation](../KPZLDP/Moments.lean#L25) | open |
+| First error bound | 6 | 2.3 | [firstError](../KPZLDP/Moments.lean#L29) | open |
+| Differentiate the Laplace formula | 6 | 2.4 | [differentiatedExpansion](../KPZLDP/Moments.lean#L36) | open |
+| Lemma 2.1 · square-root trick | 7 |  | [lemma2_1](../KPZLDP/Operators.lean#L44) | open |
+| Airy primitive | 7 | 2.7 | [airyPrimitive](../KPZLDP/Airy.lean#L21) | open |
+| Two-sided Airy estimates | 7 | 2.8, 2.9 | [airyBounds](../KPZLDP/Airy.lean#L25) | cited |
+| Cubic maximum | 7 | 2.10, 2.11 | [phasePeak](../KPZLDP/Airy.lean#L31) | proved [phasePeak_checked](../KPZLDP/Airy.lean#L35) |
+| Lemma 2.2 · full integral | 7 | 2.12 | [lemma2_2](../KPZLDP/Airy.lean#L64) | open |
+| Three saddle regions | 8 | 2.13–2.19 | [saddleEstimates](../KPZLDP/Airy.lean#L77) | open |
+| Lemma 2.3 · truncated integral | 9 | 2.20 | [lemma2_3](../KPZLDP/Airy.lean#L101) | open |
+| Remark 2.4 · improved power | 9 | 2.20 | [remark2_4](../KPZLDP/Discussion.lean#L76) | heuristic |
+| Truncation and mean value | 9 | 2.21, 2.22 | [truncatedSaddle](../KPZLDP/Airy.lean#L108) | open |
+| Printed linear estimate | 9 | 2.23 | [eq2_23Printed](../KPZLDP/Airy.lean#L120) | review |
+| Quadratic gap on both regions | 9 | 2.24 | [phaseGap](../KPZLDP/Airy.lean#L128) | proved [phaseGap_checked](../KPZLDP/Airy.lean#L132) |
+| Gaussian cutoff | 9 | 2.25 | [gaussianCutoff](../KPZLDP/Airy.lean#L142) | open |
+| Kernel rescaling and jets | 9–10 | 3.1–3.4 | [kernelCalculus](../KPZLDP/Operators.lean#L63) | open |
+| Trace class and signed positivity | 10 |  | [kernelOperators](../KPZLDP/Operators.lean#L75) | open |
+| Lemma 3.1 · Schatten derivative | 10 |  | [lemma3_1](../KPZLDP/Operators.lean#L83) | open |
+| Printed Taylor factor | 10 | 3.5, 3.6 | [eq3_5Printed](../KPZLDP/Operators.lean#L99) | review |
+| Integral remainder with factor one | 10 | 3.5, 3.6 | [integralRemainder](../KPZLDP/Operators.lean#L100) | repair |
+| Diagonal traces | 10 | 3.7, 3.8 | [traceFormulas](../KPZLDP/Operators.lean#L105) | open |
+| Leading term split | 10 | 2.5, 3.9, 3.10 | [leadingSplit](../KPZLDP/Moments.lean#L56) | open |
+| Proposition 3.2 · leading bounds | 11 | 3.11, 3.12 | [proposition3_2](../KPZLDP/Moments.lean#L98) | open |
+| Beta evaluation | 11 | 3.14 | [betaIntegral](../KPZLDP/Moments.lean#L64) | open |
+| Leading integral | 11 | 3.13 | [leadingIntegral](../KPZLDP/Moments.lean#L71) | open |
+| Leading tail estimates | 11 | 3.15, 3.16 | [leadingTail](../KPZLDP/Moments.lean#L80) | open |
+| Lemma 4.1 · trace bounds | 11 | 4.1, 4.2 | [lemma4_1](../KPZLDP/Operators.lean#L116) | open |
+| Split and bound the logistic tail | 12 | 4.3–4.5 | [traceSplit](../KPZLDP/Operators.lean#L132) | repair |
+| Printed logistic equality | 12 | 4.5 | [eq4_5Printed](../KPZLDP/Operators.lean#L129) | review |
+| Proposition 4.2 · sum criterion | 12 |  | [proposition4_2](../KPZLDP/Fredholm.lean#L39) | open |
+| Exterior trace in an ONB | 12 | 4.7 | [wedgeExpansion](../KPZLDP/Fredholm.lean#L120) | open |
+| Lemma 4.3 · all permutations | 13 | 4.10 | [lemma4_3](../KPZLDP/Fredholm.lean#L64) | refuted [lemma4_3_refuted](../KPZLDP/Checks.lean#L127) |
+| Cycles of length ≥ 2 | 13 | 4.11 | [cycleBound](../KPZLDP/Fredholm.lean#L75) | open |
+| Diagonal sums for fixed points | 13 | 4.10 | [fixedPointBound](../KPZLDP/Fredholm.lean#L82) | repair |
+| Lemma 4.4 · exterior derivatives | 13 | 4.8, 4.9, 4.12 | [lemma4_4](../KPZLDP/Fredholm.lean#L133) | open |
+| Differentiate each minor | 13–14 | 4.13, 4.14 | [minorDifferentiation](../KPZLDP/Fredholm.lean#L125) | open |
+| Proposition 4.5 · derivative series | 14 | 4.6, 4.15, 4.16 | [proposition4_5](../KPZLDP/Fredholm.lean#L152) | open |
+| Eigenbasis expansion | 14 | 4.17, 4.18 | [spectralExpansion](../KPZLDP/Fredholm.lean#L143) | open |
+| Printed product of integrals | 15 | 4.19 | [eq4_19Printed](../KPZLDP/Higher.lean#L18) | review |
+| Integrate the product | 15 | 4.19, 2.6 | [integratedBound](../KPZLDP/Higher.lean#L24) | repair |
+| Proposition 4.6 · product bound | 15 | 4.20 | [proposition4_6](../KPZLDP/Higher.lean#L81) | open |
+| Change variables to σ | 15 | 4.21–4.24 | [exponentialReduction](../KPZLDP/Higher.lean#L42) | open |
+| Five regions of M | 15–16 | 4.25–4.31 | [exponentCases](../KPZLDP/Higher.lean#L51) | open |
+| Exponential gaps | 16–17 |  | [exponentGaps](../KPZLDP/Higher.lean#L70) | open |
+| Proposition 4.7 · remainder sum | 17 | 4.32 | [proposition4_7](../KPZLDP/Higher.lean#L108) | open |
+| Multinomial estimate | 17 |  | [multinomialSum](../KPZLDP/Higher.lean#L91) | open |
+| Factorial majorant | 17 | 4.33 | [higherSeriesBound](../KPZLDP/Higher.lean#L100) | open |
+| Sum the majorant | 17 |  | [summationBound](../KPZLDP/Higher.lean#L96) | open |
+| Absolute integral majorant | 17–18 |  | [weightedSummability](../KPZLDP/Moments.lean#L105) | open |
+| Integrate the derivative series | 18 | 2.5, 2.6 | [integratedSeries](../KPZLDP/Moments.lean#L111) | open |
+| Exact moment decomposition | 18 |  | [decomposition](../KPZLDP/Moments.lean#L115) | reduction [decomposition_of_expansion](../KPZLDP/Moments.lean#L124) |
+| Markov inequality | 18 |  | [markovBound](../KPZLDP/Tail.lean#L19) | proved [markovBound_checked](../KPZLDP/Reductions.lean#L112) |
+| Upper bound for each p | 18 | 5.1 | [eq5_1](../KPZLDP/Tail.lean#L22) | reduction [eq5_1_of_moments](../KPZLDP/Reductions.lean#L117) |
+| Optimize the cubic | 18 |  | [legendre](../KPZLDP/Tail.lean#L25) | proved [legendre_checked](../KPZLDP/Reductions.lean#L127) |
+| Optimized upper bound | 18 |  | [ldpUpper](../KPZLDP/Tail.lean#L28) | reduction [upper_of_eq5_1](../KPZLDP/Reductions.lean#L142) |
+| Change of measure | 18 | 5.2 | [eq5_2](../KPZLDP/Tail.lean#L38) | proved [eq5_2_checked](../KPZLDP/Tilt.lean#L37) |
+| Tilted Markov inequalities | 18 |  | [tiltedTails](../KPZLDP/Tail.lean#L44) | proved [tiltedTails_checked](../KPZLDP/Tilt.lean#L95) |
+| Left tilted tail | 18 | 5.3 | [eq5_3](../KPZLDP/Tail.lean#L61) | reduction [left_of_moments](../KPZLDP/Tilt.lean#L142) |
+| Right tilted tail | 18 | 5.4 | [eq5_4](../KPZLDP/Tail.lean#L65) | reduction [right_of_moments](../KPZLDP/Tilt.lean#L150) |
+| Choose a common tilt | 18 |  | [negativeExponents](../KPZLDP/Tail.lean#L69) | proved [negativeExponents_checked](../KPZLDP/Tilt.lean#L158) |
+| Mass of the tilted window | 18 |  | [tiltedConcentration](../KPZLDP/Tail.lean#L73) | reduction [concentration_of_tails](../KPZLDP/Tilt.lean#L194) |
+| Lower bound with ε | 18 |  | [lowerWithSlack](../KPZLDP/Tail.lean#L76) | reduction [slack_of_concentration](../KPZLDP/Tilt.lean#L203) |
+| Limit as ε decreases to zero | 18 |  | [ldpLower](../KPZLDP/Tail.lean#L82) | reduction [lower_of_slack](../KPZLDP/Tilt.lean#L221) |

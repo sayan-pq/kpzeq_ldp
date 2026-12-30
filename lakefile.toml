@@ -1,0 +1,14 @@
+name = "kpzeq_ldp"
+defaultTargets = ["KPZLDP", "Verification"]
+packagesDir = "hskpz_bulk/mathlib4/.lake/packages"
+
+[[require]]
+name = "halfSpaceKPZ"
+path = "hskpz_bulk"
+
+[[lean_lib]]
+name = "KPZLDP"
+
+[[lean_lib]]
+name = "Verification"
+roots = ["Verification.Reference", "Verification.Compare"]
