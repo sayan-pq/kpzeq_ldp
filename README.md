@@ -58,7 +58,11 @@ The graph script checks declaration coverage, missing or duplicated edges, acycl
 
 ## Source discrepancies
 
-Lean proves the negations of seven frozen formulations. The [index](graph/index.md) links to each proof. The main argument uses the separately named repairs already present in the frozen sources.
+**All seven discrepancies can be corrected locally without changing the main theorems or the paper’s overall proof strategy.** Lean verifies [Theorem 1.2(a), Theorem 1.2(b) and the uniform refinement 1.2(a)\*](KPZLDP/Main.lean) against the [frozen reference statements](Verification/Reference.lean), with the original hypotheses, constants, exponents and conclusions intact.
+
+Two corrections deserve particular attention. Lemma 4.3 needs a separate bound for fixed points of a permutation. In (4.19), the product of trace factors must stay inside a single integral for Proposition 4.6 to apply. Both printed inequalities are false in general, but the corrected estimates suffice for the rest of the proof.
+
+The [statement index](graph/index.md) links to Lean’s refutations of all seven printed formulations. The original statements remain unchanged, and the corrections have separate names.
 
 | Printed claim | Issue | Route in the graph |
 | --- | --- | --- |
