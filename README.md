@@ -47,8 +47,8 @@ in §1.1 follows from that limit and the exterior trace estimates.
 
 The index covers all 94 numbered displays, (1.6-int), and supporting steps.
 Of 89 frozen propositions, **80 are proved** (green), **7 are refuted**
-(red) and **2 are cited** (purple). The [source discrepancies](#source-discrepancies)
-below explain the seven corrections. The two background results,
+(red) and **2 are cited** (purple). See [Source discrepancies](#source-discrepancies)
+for the correction note. The two background results,
 [the lower-tail speed in (1.4)](KPZLDP/Model.lean#L60) and
 [the Gaussian polymer comparison in Remark 1.1](KPZLDP/Discussion.lean#L24),
 remain statement-only. Neither is a premise of any proof.
@@ -66,21 +66,10 @@ remain statement-only. Neither is a premise of any proof.
 
 ## Source discrepancies
 
-**All seven discrepancies can be corrected locally without changing the main theorems or the paper’s overall proof strategy.** Lean verifies [Theorem 1.2(a), Theorem 1.2(b) and the uniform refinement 1.2(a)\*](KPZLDP/Main.lean) against the [frozen reference statements](Verification/Reference.lean), with the original hypotheses, constants, exponents and conclusions intact.
+While formalizing the paper in Lean, we found that it needed some minor corrections.
+**All main theorems and their conclusions remain intact.**
 
-Two corrections deserve particular attention. Lemma 4.3 needs a separate bound for fixed points of a permutation. In (4.19), the product of trace factors must stay inside a single integral for Proposition 4.6 to apply. Both printed inequalities are false in general, but the corrected estimates suffice for the rest of the proof.
-
-The [statement index](graph/index.md) links to Lean’s refutations of all seven printed formulations. The original statements remain unchanged, and the corrections have separate names.
-
-| Printed claim | Issue | Route in the graph |
-| --- | --- | --- |
-| Lemma 1.4, (1.16) | For the zero variable, n = 1 and α = 0, the left side is 1 under Lean's zero-power convention and the first integral is 0. | `fractionalPositive` restricts the identity to the positive target exponents used in the paper. |
-| Lemma 4.3, (4.10) | For k = 1 the projection onto two basis vectors gives 2 on the left and √2 on the right. | `fixedPointBound` uses the absolute diagonal sum for each fixed point. Longer cycles retain the Hilbert–Schmidt bound. |
-| (1.15) | Taking the printed negative branch up to 1/4 and zero thereafter satisfies (1.15). At y = 1, choosing ξ = 1 gives 0, above the proposed supremum −11/12. | `variationalFamily` records the positive-rate version. This discussion is independent of the main proof. |
-| (2.23) | With q = 4, t = b = 1, the exponential of the phase exceeds the proposed bound throughout [0,1). | The quadratic gap from (2.24) controls both regions. |
-| (3.5)–(3.6) | At n = 0, s = 1, s′ = 2 and t = 1, the printed integral is exactly half the positive trace norm. | `integralRemainder` uses coefficient 1. |
-| (4.5) | With t = 1 and σ = 0, the logistic factor makes the weighted integral strictly smaller. | The separate statement `traceSplit` uses an inequality. |
-| (4.19) | The [product of integrals](KPZLDP/ProductOutside.lean) contradicts the growth of the exterior generating function at short times. | The separate statement `integratedBound` integrates the product as required by Proposition 4.6. |
+[Correction note (PDF)](docs/kpz-corrections.pdf)
 
 ## Build and verification
 
