@@ -11,4 +11,4 @@ name = "KPZLDP"
 
 [[lean_lib]]
 name = "Verification"
-roots = ["Verification.Reference", "Verification.Compare"]
+roots = ["Verification.Reference", "Verification.Compare", "Verification.Audit"]

@@ -7,107 +7,108 @@ digraph DasTsai {
   "mildUniqueness" [label="Uniqueness in chaos\nproved", tooltip="KPZLDP.mildUniqueness", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "continuousVersion" [label="Positive continuous version\nproved", tooltip="KPZLDP.continuousVersion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "positiveSHE" [label="Hopf–Cole positivity\n1.2  ·  proved", tooltip="KPZLDP.positiveSHE", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "gueLimit" [label="GUE fluctuation law\ncited", tooltip="KPZLDP.gueLimit", fillcolor="#efe6ff", color="#674498", fontcolor="#674498"];
+  "gueLimit" [label="GUE fluctuation law\nproved", tooltip="KPZLDP.gueLimit", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lowerTailSpeed" [label="Lower-tail speed\n1.4  ·  cited", tooltip="KPZLDP.lowerTailSpeed", fillcolor="#efe6ff", color="#674498", fontcolor="#674498"];
-  "strictUpperTail" [label="Strict upper tail\n1.5  ·  reduction", tooltip="KPZLDP.strictUpperTail", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "strictUpperTail" [label="Strict upper tail\n1.5  ·  proved", tooltip="KPZLDP.strictUpperTail", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "remark1_1" [label="Remark 1.1 · Gaussian polymer\ncited", tooltip="KPZLDP.remark1_1", fillcolor="#efe6ff", color="#674498", fontcolor="#674498"];
-  "theorem1_2" [label="Theorem 1.2\n1.6, 1.7  ·  reduction", tooltip="KPZLDP.theorem1_2", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "theorem1_2a" [label="Theorem 1.2(a) · moments\n1.6  ·  reduction", tooltip="KPZLDP.theorem1_2a", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "theorem1_2b" [label="Theorem 1.2(b) · upper tail\n1.7  ·  reduction", tooltip="KPZLDP.theorem1_2b", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "theorem1_2" [label="Theorem 1.2\n1.6, 1.7  ·  proved", tooltip="KPZLDP.theorem1_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "theorem1_2a" [label="Theorem 1.2(a) · moments\n1.6  ·  proved", tooltip="KPZLDP.theorem1_2a", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "theorem1_2b" [label="Theorem 1.2(b) · upper tail\n1.7  ·  proved", tooltip="KPZLDP.theorem1_2b", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "spatialLaw" [label="Spatial shear identity\nproved", tooltip="KPZLDP.spatialLaw", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "remark1_3" [label="Remark 1.3 · general x\nreduction", tooltip="KPZLDP.remark1_3", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "integerMoments" [label="Integer moments\n1.6-int  ·  reduction", tooltip="KPZLDP.integerMoments", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "theorem1_2aStar" [label="Theorem 1.2(a)* · uniform bounds\n1.8, 1.9  ·  open", tooltip="KPZLDP.theorem1_2aStar", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "fredholmInput" [label="SHE Laplace formula\n1.10, 1.11  ·  cited", tooltip="KPZLDP.fredholmInput", fillcolor="#efe6ff", color="#674498", fontcolor="#674498"];
-  "smoothedIdentities" [label="Gumbel smoothing\n1.12, 1.13  ·  open", tooltip="KPZLDP.smoothedIdentities", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "proxyAsymptotic" [label="Smoothed exponential rate\nheuristic", tooltip="KPZLDP.proxyAsymptotic", fillcolor="#f2f0ed", color="#695f58", fontcolor="#695f58"];
-  "variationalRate" [label="Rate solves the supremum problem\n1.14  ·  open", tooltip="KPZLDP.variationalRate", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
+  "remark1_3" [label="Remark 1.3 · general x\nproved", tooltip="KPZLDP.remark1_3", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "integerMoments" [label="Integer moments\n1.6-int  ·  proved", tooltip="KPZLDP.integerMoments", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "theorem1_2aStar" [label="Theorem 1.2(a)* · uniform bounds\n1.8, 1.9  ·  proved", tooltip="KPZLDP.theorem1_2aStar", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "fredholmInput" [label="SHE Laplace formula\n1.10, 1.11  ·  proved", tooltip="KPZLDP.fredholmInput", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "smoothedIdentities" [label="Gumbel smoothing\n1.12, 1.13  ·  proved", tooltip="KPZLDP.smoothedIdentities", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "proxyAsymptotic" [label="Smoothed exponential rate\nproved", tooltip="KPZLDP.proxyAsymptotic", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "variationalRate" [label="Rate solves the supremum problem\n1.14  ·  proved", tooltip="KPZLDP.variationalRate", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "eq1_15Printed" [label="Printed signs\n1.15  ·  refuted", tooltip="KPZLDP.eq1_15Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "variationalFamily" [label="Sufficient family with positive rate\n1.15  ·  repair", tooltip="KPZLDP.variationalFamily", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
-  "nonuniqueness" [label="Infinitely many rates\n1.14, 1.15  ·  open", tooltip="KPZLDP.nonuniqueness", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
+  "variationalFamily" [label="Sufficient family with positive rate\n1.15  ·  proved", tooltip="KPZLDP.variationalFamily", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "nonuniqueness" [label="Infinitely many rates\n1.14, 1.15  ·  proved", tooltip="KPZLDP.nonuniqueness", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lemma1_4" [label="Lemma 1.4 · literal endpoint\n1.16  ·  refuted", tooltip="KPZLDP.lemma1_4", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "fractionalPositive" [label="Positive target exponent\n1.16  ·  repair", tooltip="KPZLDP.fractionalPositive", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
+  "fractionalPositive" [label="Positive target exponent\n1.16  ·  proved", tooltip="KPZLDP.fractionalPositive", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "finiteMoments" [label="Finite SHE moments\nproved", tooltip="KPZLDP.finiteMoments", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "truncation" [label="Truncation at one\n2.1, 2.2  ·  open", tooltip="KPZLDP.truncation", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "firstError" [label="First error bound\n2.3  ·  open", tooltip="KPZLDP.firstError", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "differentiatedExpansion" [label="Differentiate the Laplace formula\n2.4  ·  open", tooltip="KPZLDP.differentiatedExpansion", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "lemma2_1" [label="Lemma 2.1 · square-root trick\nopen", tooltip="KPZLDP.lemma2_1", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "airyPrimitive" [label="Airy primitive\n2.7  ·  open", tooltip="KPZLDP.airyPrimitive", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "airyBounds" [label="Two-sided Airy estimates\n2.8, 2.9  ·  cited", tooltip="KPZLDP.airyBounds", fillcolor="#efe6ff", color="#674498", fontcolor="#674498"];
+  "truncation" [label="Truncation at one\n2.1, 2.2  ·  proved", tooltip="KPZLDP.truncation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "firstError" [label="First error bound\n2.3  ·  proved", tooltip="KPZLDP.firstError", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "differentiatedExpansion" [label="Differentiate the Laplace formula\n2.4  ·  proved", tooltip="KPZLDP.differentiatedExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lemma2_1" [label="Lemma 2.1 · square-root trick\nproved", tooltip="KPZLDP.lemma2_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "airyPrimitive" [label="Airy primitive\n2.7  ·  proved", tooltip="KPZLDP.airyPrimitive", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "airyBounds" [label="Two-sided Airy estimates\n2.8, 2.9  ·  proved", tooltip="KPZLDP.airyBounds", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "phasePeak" [label="Cubic maximum\n2.10, 2.11  ·  proved", tooltip="KPZLDP.phasePeak", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "lemma2_2" [label="Lemma 2.2 · full integral\n2.12  ·  open", tooltip="KPZLDP.lemma2_2", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "saddleEstimates" [label="Three saddle regions\n2.13–2.19  ·  open", tooltip="KPZLDP.saddleEstimates", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "lemma2_3" [label="Lemma 2.3 · truncated integral\n2.20  ·  open", tooltip="KPZLDP.lemma2_3", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "remark2_4" [label="Remark 2.4 · improved power\n2.20  ·  heuristic", tooltip="KPZLDP.remark2_4", fillcolor="#f2f0ed", color="#695f58", fontcolor="#695f58"];
-  "truncatedSaddle" [label="Truncation and mean value\n2.21, 2.22  ·  open", tooltip="KPZLDP.truncatedSaddle", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "eq2_23Printed" [label="Printed linear estimate\n2.23  ·  review", tooltip="KPZLDP.eq2_23Printed", fillcolor="#ffede0", color="#9e4813", fontcolor="#9e4813"];
+  "lemma2_2" [label="Lemma 2.2 · full integral\n2.12  ·  proved", tooltip="KPZLDP.lemma2_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "saddleEstimates" [label="Three saddle regions\n2.13–2.19  ·  proved", tooltip="KPZLDP.saddleEstimates", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lemma2_3" [label="Lemma 2.3 · truncated integral\n2.20  ·  proved", tooltip="KPZLDP.lemma2_3", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "remark2_4" [label="Remark 2.4 · improved power\n2.20  ·  proved", tooltip="KPZLDP.remark2_4", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "truncatedSaddle" [label="Truncation and mean value\n2.21, 2.22  ·  proved", tooltip="KPZLDP.truncatedSaddle", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "eq2_23Printed" [label="Printed linear estimate\n2.23  ·  refuted", tooltip="KPZLDP.eq2_23Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
   "phaseGap" [label="Quadratic gap on both regions\n2.24  ·  proved", tooltip="KPZLDP.phaseGap", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "gaussianCutoff" [label="Gaussian cutoff\n2.25  ·  open", tooltip="KPZLDP.gaussianCutoff", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "kernelCalculus" [label="Kernel rescaling and jets\n3.1–3.4  ·  open", tooltip="KPZLDP.kernelCalculus", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "kernelOperators" [label="Trace class and signed positivity\nopen", tooltip="KPZLDP.kernelOperators", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "lemma3_1" [label="Lemma 3.1 · Schatten derivative\nopen", tooltip="KPZLDP.lemma3_1", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "eq3_5Printed" [label="Printed Taylor factor\n3.5, 3.6  ·  review", tooltip="KPZLDP.eq3_5Printed", fillcolor="#ffede0", color="#9e4813", fontcolor="#9e4813"];
-  "integralRemainder" [label="Integral remainder with factor one\n3.5, 3.6  ·  repair", tooltip="KPZLDP.integralRemainder", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
-  "traceFormulas" [label="Diagonal traces\n3.7, 3.8  ·  open", tooltip="KPZLDP.traceFormulas", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "leadingSplit" [label="Leading term split\n2.5, 3.9, 3.10  ·  open", tooltip="KPZLDP.leadingSplit", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "proposition3_2" [label="Proposition 3.2 · leading bounds\n3.11, 3.12  ·  open", tooltip="KPZLDP.proposition3_2", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "betaIntegral" [label="Beta evaluation\n3.14  ·  open", tooltip="KPZLDP.betaIntegral", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "leadingIntegral" [label="Leading integral\n3.13  ·  open", tooltip="KPZLDP.leadingIntegral", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "leadingTail" [label="Leading tail estimates\n3.15, 3.16  ·  open", tooltip="KPZLDP.leadingTail", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "lemma4_1" [label="Lemma 4.1 · trace bounds\n4.1, 4.2  ·  open", tooltip="KPZLDP.lemma4_1", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "traceSplit" [label="Split and bound the logistic tail\n4.3–4.5  ·  repair", tooltip="KPZLDP.traceSplit", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
-  "eq4_5Printed" [label="Printed logistic equality\n4.5  ·  review", tooltip="KPZLDP.eq4_5Printed", fillcolor="#ffede0", color="#9e4813", fontcolor="#9e4813"];
-  "proposition4_2" [label="Proposition 4.2 · sum criterion\nopen", tooltip="KPZLDP.proposition4_2", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "wedgeExpansion" [label="Exterior trace in an ONB\n4.7  ·  open", tooltip="KPZLDP.wedgeExpansion", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
+  "gaussianCutoff" [label="Gaussian cutoff\n2.25  ·  proved", tooltip="KPZLDP.gaussianCutoff", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "kernelCalculus" [label="Kernel rescaling and jets\n3.1–3.4  ·  proved", tooltip="KPZLDP.kernelCalculus", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "kernelOperators" [label="Trace class and signed positivity\nproved", tooltip="KPZLDP.kernelOperators", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lemma3_1" [label="Lemma 3.1 · Schatten derivative\nproved", tooltip="KPZLDP.lemma3_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "eq3_5Printed" [label="Printed Taylor factor\n3.5, 3.6  ·  refuted", tooltip="KPZLDP.eq3_5Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
+  "integralRemainder" [label="Integral remainder with factor one\n3.5, 3.6  ·  proved", tooltip="KPZLDP.integralRemainder", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "traceFormulas" [label="Diagonal traces\n3.7, 3.8  ·  proved", tooltip="KPZLDP.traceFormulas", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "leadingSplit" [label="Leading term split\n2.5, 3.9, 3.10  ·  proved", tooltip="KPZLDP.leadingSplit", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "proposition3_2" [label="Proposition 3.2 · leading bounds\n3.11, 3.12  ·  proved", tooltip="KPZLDP.proposition3_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "betaIntegral" [label="Beta evaluation\n3.14  ·  proved", tooltip="KPZLDP.betaIntegral", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "leadingIntegral" [label="Leading integral\n3.13  ·  proved", tooltip="KPZLDP.leadingIntegral", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "leadingTail" [label="Leading tail estimates\n3.15, 3.16  ·  proved", tooltip="KPZLDP.leadingTail", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lemma4_1" [label="Lemma 4.1 · trace bounds\n4.1, 4.2  ·  proved", tooltip="KPZLDP.lemma4_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "traceSplit" [label="Split and bound the logistic tail\n4.3–4.5  ·  proved", tooltip="KPZLDP.traceSplit", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "eq4_5Printed" [label="Printed logistic equality\n4.5  ·  refuted", tooltip="KPZLDP.eq4_5Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
+  "proposition4_2" [label="Proposition 4.2 · sum criterion\nproved", tooltip="KPZLDP.proposition4_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "wedgeExpansion" [label="Exterior trace in an ONB\n4.7  ·  proved", tooltip="KPZLDP.wedgeExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lemma4_3" [label="Lemma 4.3 · all permutations\n4.10  ·  refuted", tooltip="KPZLDP.lemma4_3", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "cycleBound" [label="Cycles of length ≥ 2\n4.11  ·  open", tooltip="KPZLDP.cycleBound", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "fixedPointBound" [label="Diagonal sums for fixed points\n4.10  ·  repair", tooltip="KPZLDP.fixedPointBound", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
-  "lemma4_4" [label="Lemma 4.4 · exterior derivatives\n4.8, 4.9, 4.12  ·  open", tooltip="KPZLDP.lemma4_4", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "minorDifferentiation" [label="Differentiate each minor\n4.13, 4.14  ·  open", tooltip="KPZLDP.minorDifferentiation", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "proposition4_5" [label="Proposition 4.5 · derivative series\n4.6, 4.15, 4.16  ·  open", tooltip="KPZLDP.proposition4_5", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "spectralExpansion" [label="Eigenbasis expansion\n4.17, 4.18  ·  open", tooltip="KPZLDP.spectralExpansion", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
+  "cycleBound" [label="Cycles of length ≥ 2\n4.11  ·  proved", tooltip="KPZLDP.cycleBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "fixedPointBound" [label="Diagonal sums for fixed points\n4.10  ·  proved", tooltip="KPZLDP.fixedPointBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lemma4_4" [label="Lemma 4.4 · exterior derivatives\n4.8, 4.9, 4.12  ·  proved", tooltip="KPZLDP.lemma4_4", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "minorDifferentiation" [label="Differentiate each minor\n4.13, 4.14  ·  proved", tooltip="KPZLDP.minorDifferentiation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "proposition4_5" [label="Proposition 4.5 · derivative series\n4.6, 4.15, 4.16  ·  proved", tooltip="KPZLDP.proposition4_5", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "spectralExpansion" [label="Eigenbasis expansion\n4.17, 4.18  ·  proved", tooltip="KPZLDP.spectralExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "eq4_19Printed" [label="Printed product of integrals\n4.19  ·  review", tooltip="KPZLDP.eq4_19Printed", fillcolor="#ffede0", color="#9e4813", fontcolor="#9e4813"];
-  "integratedBound" [label="Integrate the product\n4.19, 2.6  ·  repair", tooltip="KPZLDP.integratedBound", fillcolor="#fff3ce", color="#90590d", fontcolor="#90590d"];
-  "proposition4_6" [label="Proposition 4.6 · product bound\n4.20  ·  open", tooltip="KPZLDP.proposition4_6", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "exponentialReduction" [label="Change variables to σ\n4.21–4.24  ·  open", tooltip="KPZLDP.exponentialReduction", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "exponentCases" [label="Five regions of M\n4.25–4.31  ·  open", tooltip="KPZLDP.exponentCases", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "exponentGaps" [label="Exponential gaps\nopen", tooltip="KPZLDP.exponentGaps", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "proposition4_7" [label="Proposition 4.7 · remainder sum\n4.32  ·  open", tooltip="KPZLDP.proposition4_7", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "multinomialSum" [label="Multinomial estimate\nopen", tooltip="KPZLDP.multinomialSum", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "higherSeriesBound" [label="Factorial majorant\n4.33  ·  open", tooltip="KPZLDP.higherSeriesBound", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "summationBound" [label="Sum the majorant\nopen", tooltip="KPZLDP.summationBound", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "weightedSummability" [label="Absolute integral majorant\nopen", tooltip="KPZLDP.weightedSummability", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "integratedSeries" [label="Integrate the derivative series\n2.5, 2.6  ·  open", tooltip="KPZLDP.integratedSeries", fillcolor="#f8fafc", color="#475569", fontcolor="#475569"];
-  "decomposition" [label="Exact moment decomposition\nreduction", tooltip="KPZLDP.decomposition", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "integratedBound" [label="Integrate the product\n4.19, 2.6  ·  proved", tooltip="KPZLDP.integratedBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "proposition4_6" [label="Proposition 4.6 · product bound\n4.20  ·  proved", tooltip="KPZLDP.proposition4_6", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "exponentialReduction" [label="Change variables to σ\n4.21–4.24  ·  proved", tooltip="KPZLDP.exponentialReduction", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "exponentCases" [label="Five regions of M\n4.25–4.31  ·  proved", tooltip="KPZLDP.exponentCases", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "exponentGaps" [label="Exponential gaps\nproved", tooltip="KPZLDP.exponentGaps", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "proposition4_7" [label="Proposition 4.7 · remainder sum\n4.32  ·  proved", tooltip="KPZLDP.proposition4_7", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "multinomialSum" [label="Multinomial estimate\nproved", tooltip="KPZLDP.multinomialSum", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "higherSeriesBound" [label="Factorial majorant\n4.33  ·  proved", tooltip="KPZLDP.higherSeriesBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "summationBound" [label="Sum the majorant\nproved", tooltip="KPZLDP.summationBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "weightedSummability" [label="Absolute integral majorant\nproved", tooltip="KPZLDP.weightedSummability", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "integratedSeries" [label="Integrate the derivative series\n2.5, 2.6  ·  proved", tooltip="KPZLDP.integratedSeries", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "decomposition" [label="Exact moment decomposition\nproved", tooltip="KPZLDP.decomposition", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "markovBound" [label="Markov inequality\nproved", tooltip="KPZLDP.markovBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq5_1" [label="Upper bound for each p\n5.1  ·  reduction", tooltip="KPZLDP.eq5_1", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "eq5_1" [label="Upper bound for each p\n5.1  ·  proved", tooltip="KPZLDP.eq5_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "legendre" [label="Optimize the cubic\nproved", tooltip="KPZLDP.legendre", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "ldpUpper" [label="Optimized upper bound\nreduction", tooltip="KPZLDP.ldpUpper", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "ldpUpper" [label="Optimized upper bound\nproved", tooltip="KPZLDP.ldpUpper", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "eq5_2" [label="Change of measure\n5.2  ·  proved", tooltip="KPZLDP.eq5_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "tiltedTails" [label="Tilted Markov inequalities\nproved", tooltip="KPZLDP.tiltedTails", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq5_3" [label="Left tilted tail\n5.3  ·  reduction", tooltip="KPZLDP.eq5_3", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "eq5_4" [label="Right tilted tail\n5.4  ·  reduction", tooltip="KPZLDP.eq5_4", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
+  "eq5_3" [label="Left tilted tail\n5.3  ·  proved", tooltip="KPZLDP.eq5_3", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "eq5_4" [label="Right tilted tail\n5.4  ·  proved", tooltip="KPZLDP.eq5_4", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "negativeExponents" [label="Choose a common tilt\nproved", tooltip="KPZLDP.negativeExponents", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "tiltedConcentration" [label="Mass of the tilted window\nreduction", tooltip="KPZLDP.tiltedConcentration", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "lowerWithSlack" [label="Lower bound with ε\nreduction", tooltip="KPZLDP.lowerWithSlack", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  "ldpLower" [label="Limit as ε decreases to zero\nreduction", tooltip="KPZLDP.ldpLower", fillcolor="#dceaff", color="#2555a0", fontcolor="#2555a0"];
-  { rank=same; airyPrimitive; variationalRate; variationalFamily; eq1_15Printed; }
-  { rank=same; airyBounds; phasePeak; nonuniqueness; }
-  { rank=same; phaseGap; saddleEstimates; remark1_1; }
-  { rank=same; lemma2_2; truncatedSaddle; gaussianCutoff; remark2_4; }
+  "tiltedConcentration" [label="Mass of the tilted window\nproved", tooltip="KPZLDP.tiltedConcentration", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "lowerWithSlack" [label="Lower bound with ε\nproved", tooltip="KPZLDP.lowerWithSlack", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "ldpLower" [label="Limit as ε decreases to zero\nproved", tooltip="KPZLDP.ldpLower", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  { rank=same; airyPrimitive; phasePeak; eq1_15Printed; }
+  { rank=same; airyBounds; variationalFamily; }
+  { rank=same; phaseGap; saddleEstimates; remark1_1; nonuniqueness; variationalRate; }
+  { rank=same; lemma2_2; truncatedSaddle; gaussianCutoff; }
   { rank=same; lemma2_3; eq2_23Printed; kernelCalculus; lemma2_1; }
-  { rank=same; kernelOperators; eq3_5Printed; continuousVersion; }
+  { rank=same; kernelOperators; continuousVersion; remark2_4; }
   { rank=same; integralRemainder; positiveSHE; mildEquation; deltaInitial; }
-  { rank=same; lemma3_1; gueLimit; lowerTailSpeed; mildUniqueness; }
-  { rank=same; traceFormulas; cycleBound; lemma4_3; fredholmInput; }
-  { rank=same; traceSplit; eq4_5Printed; fixedPointBound; betaIntegral; }
+  { rank=same; lemma3_1; eq3_5Printed; lowerTailSpeed; mildUniqueness; }
+  { rank=same; traceFormulas; fixedPointBound; lemma4_3; }
+  { rank=same; traceSplit; eq4_5Printed; cycleBound; betaIntegral; }
   { rank=same; lemma4_1; minorDifferentiation; wedgeExpansion; proposition4_2; leadingIntegral; }
-  { rank=same; lemma4_4; smoothedIdentities; leadingSplit; leadingTail; }
-  { rank=same; spectralExpansion; proxyAsymptotic; lemma1_4; finiteMoments; }
+  { rank=same; lemma4_4; fredholmInput; leadingTail; }
+  { rank=same; spectralExpansion; smoothedIdentities; gueLimit; lemma1_4; finiteMoments; multinomialSum; summationBound; }
   { rank=same; proposition4_5; exponentialReduction; exponentCases; exponentGaps; fractionalPositive; }
-  { rank=same; integratedBound; proposition4_6; multinomialSum; summationBound; eq4_19Printed; }
-  { rank=same; weightedSummability; higherSeriesBound; differentiatedExpansion; truncation; }
-  { rank=same; integratedSeries; proposition4_7; proposition3_2; firstError; }
+  { rank=same; proposition4_6; eq4_19Printed; proposition3_2; }
+  { rank=same; integratedBound; differentiatedExpansion; truncation; leadingSplit; }
+  { rank=same; weightedSummability; higherSeriesBound; firstError; }
+  { rank=same; integratedSeries; proposition4_7; }
   { rank=same; decomposition; }
   { rank=same; theorem1_2aStar; }
   { rank=same; theorem1_2a; tiltedTails; }
@@ -115,11 +116,12 @@ digraph DasTsai {
   { rank=same; tiltedConcentration; eq5_2; markovBound; }
   { rank=same; lowerWithSlack; eq5_1; legendre; }
   { rank=same; ldpLower; ldpUpper; }
-  { rank=same; theorem1_2b; spatialLaw; }
+  { rank=same; theorem1_2b; spatialLaw; proxyAsymptotic; }
   { rank=same; theorem1_2; strictUpperTail; }
   "mildEquation" -> "mildUniqueness";
   "continuousVersion" -> "positiveSHE";
   "positiveSHE" -> "gueLimit";
+  "fredholmInput" -> "gueLimit";
   "positiveSHE" -> "lowerTailSpeed";
   "theorem1_2b" -> "strictUpperTail";
   "theorem1_2a" -> "theorem1_2";
@@ -137,10 +139,17 @@ digraph DasTsai {
   "proposition4_7" -> "theorem1_2aStar";
   "mildEquation" -> "fredholmInput";
   "deltaInitial" -> "fredholmInput";
+  "continuousVersion" -> "fredholmInput";
+  "wedgeExpansion" -> "fredholmInput";
   "fredholmInput" -> "smoothedIdentities";
   "positiveSHE" -> "smoothedIdentities";
   "wedgeExpansion" -> "smoothedIdentities";
   "smoothedIdentities" -> "proxyAsymptotic";
+  "wedgeExpansion" -> "proxyAsymptotic";
+  "lemma4_1" -> "proxyAsymptotic";
+  "ldpLower" -> "proxyAsymptotic";
+  "variationalFamily" -> "variationalRate";
+  "phasePeak" -> "variationalFamily";
   "variationalFamily" -> "nonuniqueness";
   "positiveSHE" -> "finiteMoments";
   "fractionalPositive" -> "truncation";
@@ -157,51 +166,76 @@ digraph DasTsai {
   "saddleEstimates" -> "lemma2_3";
   "truncatedSaddle" -> "lemma2_3";
   "gaussianCutoff" -> "lemma2_3";
+  "saddleEstimates" -> "remark2_4";
+  "lemma2_2" -> "remark2_4";
+  "gaussianCutoff" -> "remark2_4";
+  "truncatedSaddle" -> "remark2_4";
   "airyBounds" -> "truncatedSaddle";
-  "truncatedSaddle" -> "eq2_23Printed";
   "phaseGap" -> "gaussianCutoff";
   "kernelCalculus" -> "kernelOperators";
   "lemma2_1" -> "kernelOperators";
-  "lemma2_3" -> "kernelOperators";
+  "lemma2_2" -> "kernelOperators";
   "kernelOperators" -> "lemma3_1";
   "integralRemainder" -> "lemma3_1";
-  "lemma2_3" -> "lemma3_1";
   "kernelCalculus" -> "eq3_5Printed";
+  "integralRemainder" -> "eq3_5Printed";
   "kernelOperators" -> "integralRemainder";
   "lemma2_1" -> "integralRemainder";
-  "lemma3_1" -> "traceFormulas";
-  "leadingIntegral" -> "leadingSplit";
+  "lemma2_2" -> "integralRemainder";
+  "lemma2_1" -> "traceFormulas";
+  "kernelCalculus" -> "traceFormulas";
+  "lemma2_2" -> "traceFormulas";
+  "proposition3_2" -> "leadingSplit";
   "leadingIntegral" -> "proposition3_2";
   "lemma2_2" -> "proposition3_2";
   "leadingTail" -> "proposition3_2";
   "traceFormulas" -> "leadingIntegral";
   "betaIntegral" -> "leadingIntegral";
+  "lemma2_2" -> "leadingIntegral";
+  "airyPrimitive" -> "leadingIntegral";
   "leadingIntegral" -> "leadingTail";
+  "lemma2_2" -> "leadingTail";
   "lemma2_3" -> "leadingTail";
+  "betaIntegral" -> "leadingTail";
+  "airyPrimitive" -> "leadingTail";
   "traceSplit" -> "lemma4_1";
   "lemma2_3" -> "lemma4_1";
   "traceFormulas" -> "lemma4_1";
+  "airyBounds" -> "lemma4_1";
+  "phasePeak" -> "lemma4_1";
   "traceFormulas" -> "traceSplit";
   "airyBounds" -> "traceSplit";
   "lemma2_3" -> "traceSplit";
-  "traceFormulas" -> "eq4_5Printed";
+  "airyPrimitive" -> "traceSplit";
+  "phasePeak" -> "traceSplit";
+  "airyPrimitive" -> "eq4_5Printed";
   "kernelOperators" -> "wedgeExpansion";
-  "cycleBound" -> "fixedPointBound";
-  "proposition4_2" -> "lemma4_4";
+  "traceFormulas" -> "wedgeExpansion";
+  "lemma2_1" -> "wedgeExpansion";
+  "fixedPointBound" -> "wedgeExpansion";
+  "fixedPointBound" -> "cycleBound";
+  "lemma2_1" -> "lemma4_4";
   "wedgeExpansion" -> "lemma4_4";
   "minorDifferentiation" -> "lemma4_4";
-  "lemma4_1" -> "lemma4_4";
-  "lemma3_1" -> "minorDifferentiation";
+  "lemma2_1" -> "minorDifferentiation";
+  "kernelOperators" -> "minorDifferentiation";
   "fixedPointBound" -> "minorDifferentiation";
   "traceFormulas" -> "minorDifferentiation";
   "proposition4_2" -> "proposition4_5";
   "spectralExpansion" -> "proposition4_5";
   "lemma4_1" -> "proposition4_5";
+  "lemma4_4" -> "proposition4_5";
+  "multinomialSum" -> "proposition4_5";
+  "summationBound" -> "proposition4_5";
+  "kernelOperators" -> "spectralExpansion";
+  "traceFormulas" -> "spectralExpansion";
   "lemma4_4" -> "spectralExpansion";
   "fixedPointBound" -> "spectralExpansion";
   "proposition4_5" -> "eq4_19Printed";
   "proposition4_5" -> "integratedBound";
+  "proposition4_6" -> "integratedBound";
   "exponentialReduction" -> "proposition4_6";
+  "lemma4_1" -> "proposition4_6";
   "exponentCases" -> "proposition4_6";
   "exponentGaps" -> "proposition4_6";
   "lemma4_1" -> "exponentialReduction";
@@ -211,12 +245,16 @@ digraph DasTsai {
   "integratedBound" -> "higherSeriesBound";
   "proposition4_6" -> "higherSeriesBound";
   "multinomialSum" -> "higherSeriesBound";
+  "summationBound" -> "higherSeriesBound";
   "integratedBound" -> "weightedSummability";
   "proposition4_6" -> "weightedSummability";
   "multinomialSum" -> "weightedSummability";
   "summationBound" -> "weightedSummability";
+  "wedgeExpansion" -> "weightedSummability";
+  "lemma4_4" -> "weightedSummability";
   "weightedSummability" -> "integratedSeries";
   "wedgeExpansion" -> "integratedSeries";
+  "lemma4_4" -> "integratedSeries";
   "truncation" -> "decomposition";
   "differentiatedExpansion" -> "decomposition";
   "integratedSeries" -> "decomposition";

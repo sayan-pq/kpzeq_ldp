@@ -1,6 +1,7 @@
 """Check the Das–Tsai statement inventory against the built library and render the DAG."""
 from collections import Counter
 import csv
+import hashlib
 from graphlib import TopologicalSorter
 import json
 from pathlib import Path
@@ -21,6 +22,16 @@ COLORS = {
     "heuristic": ("#f2f0ed", "#695f58"),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def verify_frozen():
+    # Original sources at 9e8ef1b, including the independent reference and comparator.
+    lines = (ROOT / "Verification/frozen.sha256").read_text().splitlines()
+    for line in lines:
+        digest, filename = line.split("  ", 1)
+        if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Changed frozen source: {filename}")
+    print(f"Matched {len(lines)} frozen sources at 9e8ef1b")
 
 
 def read_rows():
@@ -75,7 +86,35 @@ def check_lean(nodes, edges):
     commands = ["import KPZLDP", "open KPZLDP",
                 "example : theorem1_2aStar → theorem1_2 := main_of_star",
                 "example : theorem1_2a → theorem1_2b := ldp_of_moments"]
-    audited = {"main_of_star", "ldp_of_moments"}
+    commands.append("example : fredholmInput → wedgeExpansion → lemma4_4 → proposition4_5 → "
+                    "proposition4_6 → leadingIntegral → lemma2_2 → leadingTail → theorem1_2 "
+                    ":= main_of_estimates")
+    commands.append("example : fredholmInput → airyBounds → saddleEstimates → traceFormulas → "
+                    "wedgeExpansion → lemma4_4 → spectralExpansion → theorem1_2 "
+                    ":= main_of_analytic_inputs")
+    commands.append("example : fredholmInput → airyBounds → traceFormulas → wedgeExpansion → "
+                    "lemma4_4 → spectralExpansion → theorem1_2 := main_of_operator_inputs")
+    commands.append("example : fredholmInput → traceFormulas → wedgeExpansion → "
+                    "lemma4_4 → spectralExpansion → theorem1_2 := main_of_fredholm_and_traces")
+    commands.append("example : fredholmInput → lemma2_1 → wedgeExpansion → "
+                    "lemma4_4 → spectralExpansion → theorem1_2 := main_of_gram_and_exterior")
+    commands.extend(["example : lemma2_1 → ¬ eq3_5Printed := printed_factor_incompatible_with_gram",
+                     "example : lemma2_1 → lemma3_1 := lemma3_1_of_gram"])
+    commands.append("example : fredholmInput → lemma2_1 → wedgeExpansion → "
+                    "spectralExpansion → theorem1_2 := main_of_gram_and_spectral")
+    commands.append("example : fredholmInput → lemma2_1 → wedgeExpansion → "
+                    "theorem1_2 := main_of_gram_and_wedges")
+    commands.append("example : fredholmInput → lemma2_1 → wedgeExpansion → "
+                    "theorem1_2aStar := refined_of_gram_and_wedges")
+    commands.extend(["example : fredholmInput → wedgeExpansion → theorem1_2 := main_of_fredholm_and_wedges",
+                     "example : fredholmInput → wedgeExpansion → theorem1_2aStar := refined_of_fredholm_and_wedges"])
+    commands.extend(["example : fredholmInput → theorem1_2 := main_of_fredholm",
+                     "example : fredholmInput → theorem1_2aStar := refined_of_fredholm"])
+    audited = {"refined_of_fredholm", "main_of_fredholm", "fredholm_series",
+               "refined_of_fredholm_and_wedges", "main_of_fredholm_and_wedges",
+               "refined_of_gram_and_wedges", "main_of_gram_and_wedges", "main_of_gram_and_spectral", "printed_factor_incompatible_with_gram", "lemma3_1_of_gram", "K_deriv",
+               "main_of_gram_and_exterior", "main_of_fredholm_and_traces", "main_of_star", "ldp_of_moments", "main_of_estimates", "main_of_analytic_inputs",
+               "main_of_operator_inputs"}
     # The counterexamples specialize the quantified spaces to Type 0.
     levels = {"lemma1_4": ".{0}", "fractionalPositive": ".{0}", "remark1_1": ".{0}",
               "lemma4_3": ".{0,0}", "cycleBound": ".{0,0}", "fixedPointBound": ".{0,0}"}
@@ -145,23 +184,24 @@ def render(nodes, edges, locations):
     # Align the background and discussion with related steps of the long proof.
     # These are layout constraints only. They introduce no extra dependencies.
     aligned = [
-        "airyPrimitive variationalRate variationalFamily eq1_15Printed",
-        "airyBounds phasePeak nonuniqueness",
-        "phaseGap saddleEstimates remark1_1",
-        "lemma2_2 truncatedSaddle gaussianCutoff remark2_4",
+        "airyPrimitive phasePeak eq1_15Printed",
+        "airyBounds variationalFamily",
+        "phaseGap saddleEstimates remark1_1 nonuniqueness variationalRate",
+        "lemma2_2 truncatedSaddle gaussianCutoff",
         "lemma2_3 eq2_23Printed kernelCalculus lemma2_1",
-        "kernelOperators eq3_5Printed continuousVersion",
+        "kernelOperators continuousVersion remark2_4",
         "integralRemainder positiveSHE mildEquation deltaInitial",
-        "lemma3_1 gueLimit lowerTailSpeed mildUniqueness",
-        "traceFormulas cycleBound lemma4_3 fredholmInput",
-        "traceSplit eq4_5Printed fixedPointBound betaIntegral",
+        "lemma3_1 eq3_5Printed lowerTailSpeed mildUniqueness",
+        "traceFormulas fixedPointBound lemma4_3",
+        "traceSplit eq4_5Printed cycleBound betaIntegral",
         "lemma4_1 minorDifferentiation wedgeExpansion proposition4_2 leadingIntegral",
-        "lemma4_4 smoothedIdentities leadingSplit leadingTail",
-        "spectralExpansion proxyAsymptotic lemma1_4 finiteMoments",
+        "lemma4_4 fredholmInput leadingTail",
+        "spectralExpansion smoothedIdentities gueLimit lemma1_4 finiteMoments multinomialSum summationBound",
         "proposition4_5 exponentialReduction exponentCases exponentGaps fractionalPositive",
-        "integratedBound proposition4_6 multinomialSum summationBound eq4_19Printed",
-        "weightedSummability higherSeriesBound differentiatedExpansion truncation",
-        "integratedSeries proposition4_7 proposition3_2 firstError",
+        "proposition4_6 eq4_19Printed proposition3_2",
+        "integratedBound differentiatedExpansion truncation leadingSplit",
+        "weightedSummability higherSeriesBound firstError",
+        "integratedSeries proposition4_7",
         "decomposition",
         "theorem1_2aStar",
         "theorem1_2a tiltedTails",
@@ -169,7 +209,7 @@ def render(nodes, edges, locations):
         "tiltedConcentration eq5_2 markovBound",
         "lowerWithSlack eq5_1 legendre",
         "ldpLower ldpUpper",
-        "theorem1_2b spatialLaw",
+        "theorem1_2b spatialLaw proxyAsymptotic",
         "theorem1_2 strictUpperTail",
     ]
     for group in aligned:
@@ -195,6 +235,7 @@ def render(nodes, edges, locations):
 
 
 if __name__ == "__main__":
+    verify_frozen()
     nodes, edges = read_rows()
     locations = locate_declarations(nodes)
     check_lean(nodes, edges)

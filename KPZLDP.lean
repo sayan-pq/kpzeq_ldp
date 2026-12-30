@@ -1,5 +1,8 @@
 module
 
-public import KPZLDP.Corollaries
+public import KPZLDP.Proxy
+public import KPZLDP.SharpCutoff
+public import KPZLDP.Printed
+public import KPZLDP.Variational
 
 /-! Statement library for Das and Tsai, arXiv:1910.09271v2. -/

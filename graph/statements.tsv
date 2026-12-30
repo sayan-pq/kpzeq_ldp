@@ -4,87 +4,87 @@ deltaInitial	1	1.3	proved	deltaInitial_checked		Delta initial condition
 mildUniqueness	1		proved	mildUniqueness_checked	mildEquation	Uniqueness in chaos
 continuousVersion	1		proved	continuousVersion_checked		Positive continuous version
 positiveSHE	1	1.2	proved	positiveSHE_checked	continuousVersion	Hopf–Cole positivity
-gueLimit	2		cited		positiveSHE	GUE fluctuation law
+gueLimit	2		proved	gueLimit_checked	positiveSHE fredholmInput	GUE fluctuation law
 lowerTailSpeed	2	1.4	cited		positiveSHE	Lower-tail speed
-strictUpperTail	2	1.5	reduction	strict_of_closed	theorem1_2b	Strict upper tail
+strictUpperTail	2	1.5	proved	strictUpperTail_checked	theorem1_2b	Strict upper tail
 remark1_1	2		cited			Remark 1.1 · Gaussian polymer
-theorem1_2	3	1.6 1.7	reduction	main_of_parts	theorem1_2a theorem1_2b	Theorem 1.2
-theorem1_2a	3	1.6	reduction	moments_of_star	theorem1_2aStar positiveSHE	Theorem 1.2(a) · moments
-theorem1_2b	3	1.7	reduction	limit_of_bounds	ldpUpper ldpLower	Theorem 1.2(b) · upper tail
+theorem1_2	3	1.6 1.7	proved	theorem1_2_checked	theorem1_2a theorem1_2b	Theorem 1.2
+theorem1_2a	3	1.6	proved	theorem1_2a_checked	theorem1_2aStar positiveSHE	Theorem 1.2(a) · moments
+theorem1_2b	3	1.7	proved	theorem1_2b_checked	ldpUpper ldpLower	Theorem 1.2(b) · upper tail
 spatialLaw	3		proved	spatialLaw_checked		Spatial shear identity
-remark1_3	3		reduction	spatial_of_main	spatialLaw theorem1_2	Remark 1.3 · general x
-integerMoments	3	1.6-int	reduction	integerMoments_of_main	theorem1_2a	Integer moments
-theorem1_2aStar	4	1.8 1.9	open		decomposition firstError proposition3_2 proposition4_7	Theorem 1.2(a)* · uniform bounds
-fredholmInput	4	1.10 1.11	cited		mildEquation deltaInitial	SHE Laplace formula
-smoothedIdentities	4–5	1.12 1.13	open		fredholmInput positiveSHE wedgeExpansion	Gumbel smoothing
-proxyAsymptotic	5		heuristic		smoothedIdentities	Smoothed exponential rate
-variationalRate	5	1.14	open			Rate solves the supremum problem
+remark1_3	3		proved	remark1_3_checked	spatialLaw theorem1_2	Remark 1.3 · general x
+integerMoments	3	1.6-int	proved	integerMoments_checked	theorem1_2a	Integer moments
+theorem1_2aStar	4	1.8 1.9	proved	theorem1_2aStar_checked	decomposition firstError proposition3_2 proposition4_7	Theorem 1.2(a)* · uniform bounds
+fredholmInput	4	1.10 1.11	proved	fredholmInput_checked	mildEquation deltaInitial continuousVersion wedgeExpansion	SHE Laplace formula
+smoothedIdentities	4–5	1.12 1.13	proved	smoothedIdentities_checked	fredholmInput positiveSHE wedgeExpansion	Gumbel smoothing
+proxyAsymptotic	5		proved	proxyAsymptotic_checked	smoothedIdentities wedgeExpansion lemma4_1 ldpLower	Smoothed exponential rate
+variationalRate	5	1.14	proved	variationalRate_checked	variationalFamily	Rate solves the supremum problem
 eq1_15Printed	5	1.15	refuted	eq1_15_refuted		Printed signs
-variationalFamily	5	1.15	repair			Sufficient family with positive rate
-nonuniqueness	5	1.14 1.15	open		variationalFamily	Infinitely many rates
+variationalFamily	5	1.15	proved	variationalFamily_checked	phasePeak	Sufficient family with positive rate
+nonuniqueness	5	1.14 1.15	proved	nonuniqueness_checked	variationalFamily	Infinitely many rates
 lemma1_4	5	1.16	refuted	lemma1_4_refuted		Lemma 1.4 · literal endpoint
-fractionalPositive	5	1.16	repair			Positive target exponent
+fractionalPositive	5	1.16	proved	fractionalPositive_checked		Positive target exponent
 finiteMoments	5–6		proved	finiteMoments_checked	positiveSHE	Finite SHE moments
-truncation	6	2.1 2.2	open		fractionalPositive finiteMoments positiveSHE	Truncation at one
-firstError	6	2.3	open		positiveSHE	First error bound
-differentiatedExpansion	6	2.4	open		fredholmInput proposition4_5	Differentiate the Laplace formula
-lemma2_1	7		open			Lemma 2.1 · square-root trick
-airyPrimitive	7	2.7	open			Airy primitive
-airyBounds	7	2.8 2.9	cited		airyPrimitive	Two-sided Airy estimates
+truncation	6	2.1 2.2	proved	truncation_checked	fractionalPositive finiteMoments positiveSHE	Truncation at one
+firstError	6	2.3	proved	firstError_checked	positiveSHE	First error bound
+differentiatedExpansion	6	2.4	proved	differentiatedExpansion_checked	fredholmInput proposition4_5	Differentiate the Laplace formula
+lemma2_1	7		proved	lemma2_1_checked		Lemma 2.1 · square-root trick
+airyPrimitive	7	2.7	proved	airyPrimitive_checked		Airy primitive
+airyBounds	7	2.8 2.9	proved	airyBounds_checked	airyPrimitive	Two-sided Airy estimates
 phasePeak	7	2.10 2.11	proved	phasePeak_checked		Cubic maximum
-lemma2_2	7	2.12	open		saddleEstimates	Lemma 2.2 · full integral
-saddleEstimates	8	2.13-2.19	open		phasePeak airyBounds	Three saddle regions
-lemma2_3	9	2.20	open		lemma2_2 saddleEstimates truncatedSaddle gaussianCutoff	Lemma 2.3 · truncated integral
-remark2_4	9	2.20	heuristic			Remark 2.4 · improved power
-truncatedSaddle	9	2.21 2.22	open		airyBounds	Truncation and mean value
-eq2_23Printed	9	2.23	review		truncatedSaddle	Printed linear estimate
+lemma2_2	7	2.12	proved	lemma2_2_checked	saddleEstimates	Lemma 2.2 · full integral
+saddleEstimates	8	2.13-2.19	proved	saddleEstimates_checked	phasePeak airyBounds	Three saddle regions
+lemma2_3	9	2.20	proved	lemma2_3_checked	lemma2_2 saddleEstimates truncatedSaddle gaussianCutoff	Lemma 2.3 · truncated integral
+remark2_4	9	2.20	proved	remark2_4_checked	saddleEstimates lemma2_2 gaussianCutoff truncatedSaddle	Remark 2.4 · improved power
+truncatedSaddle	9	2.21 2.22	proved	truncatedSaddle_checked	airyBounds	Truncation and mean value
+eq2_23Printed	9	2.23	refuted	eq2_23_refuted		Printed linear estimate
 phaseGap	9	2.24	proved	phaseGap_checked		Quadratic gap on both regions
-gaussianCutoff	9	2.25	open		phaseGap	Gaussian cutoff
-kernelCalculus	9–10	3.1-3.4	open			Kernel rescaling and jets
-kernelOperators	10		open		kernelCalculus lemma2_1 lemma2_3	Trace class and signed positivity
-lemma3_1	10		open		kernelOperators integralRemainder lemma2_3	Lemma 3.1 · Schatten derivative
-eq3_5Printed	10	3.5 3.6	review		kernelCalculus	Printed Taylor factor
-integralRemainder	10	3.5 3.6	repair		kernelOperators lemma2_1	Integral remainder with factor one
-traceFormulas	10	3.7 3.8	open		lemma3_1	Diagonal traces
-leadingSplit	10	2.5 3.9 3.10	open		leadingIntegral	Leading term split
-proposition3_2	11	3.11 3.12	open		leadingIntegral lemma2_2 leadingTail	Proposition 3.2 · leading bounds
-betaIntegral	11	3.14	open			Beta evaluation
-leadingIntegral	11	3.13	open		traceFormulas betaIntegral	Leading integral
-leadingTail	11	3.15 3.16	open		leadingIntegral lemma2_3	Leading tail estimates
-lemma4_1	11	4.1 4.2	open		traceSplit lemma2_3 traceFormulas	Lemma 4.1 · trace bounds
-traceSplit	12	4.3-4.5	repair		traceFormulas airyBounds lemma2_3	Split and bound the logistic tail
-eq4_5Printed	12	4.5	review		traceFormulas	Printed logistic equality
-proposition4_2	12		open			Proposition 4.2 · sum criterion
-wedgeExpansion	12	4.7	open		kernelOperators	Exterior trace in an ONB
+gaussianCutoff	9	2.25	proved	gaussianCutoff_checked	phaseGap	Gaussian cutoff
+kernelCalculus	9–10	3.1-3.4	proved	kernelCalculus_checked		Kernel rescaling and jets
+kernelOperators	10		proved	kernelOperators_checked	kernelCalculus lemma2_1 lemma2_2	Trace class and signed positivity
+lemma3_1	10		proved	lemma3_1_checked	kernelOperators integralRemainder	Lemma 3.1 · Schatten derivative
+eq3_5Printed	10	3.5 3.6	refuted	eq3_5_refuted	kernelCalculus integralRemainder	Printed Taylor factor
+integralRemainder	10	3.5 3.6	proved	integralRemainder_checked	kernelOperators lemma2_1 lemma2_2	Integral remainder with factor one
+traceFormulas	10	3.7 3.8	proved	traceFormulas_checked	lemma2_1 kernelCalculus lemma2_2	Diagonal traces
+leadingSplit	10	2.5 3.9 3.10	proved	leadingSplit_checked	proposition3_2	Leading term split
+proposition3_2	11	3.11 3.12	proved	proposition3_2_checked	leadingIntegral lemma2_2 leadingTail	Proposition 3.2 · leading bounds
+betaIntegral	11	3.14	proved	betaIntegral_checked		Beta evaluation
+leadingIntegral	11	3.13	proved	leadingIntegral_checked	traceFormulas betaIntegral lemma2_2 airyPrimitive	Leading integral
+leadingTail	11	3.15 3.16	proved	leadingTail_checked	leadingIntegral lemma2_2 lemma2_3 betaIntegral airyPrimitive	Leading tail estimates
+lemma4_1	11	4.1 4.2	proved	lemma4_1_checked	traceSplit lemma2_3 traceFormulas airyBounds phasePeak	Lemma 4.1 · trace bounds
+traceSplit	12	4.3-4.5	proved	traceSplit_checked	traceFormulas airyBounds lemma2_3 airyPrimitive phasePeak	Split and bound the logistic tail
+eq4_5Printed	12	4.5	refuted	eq4_5_refuted	airyPrimitive	Printed logistic equality
+proposition4_2	12		proved	proposition4_2_checked		Proposition 4.2 · sum criterion
+wedgeExpansion	12	4.7	proved	wedgeExpansion_checked	kernelOperators traceFormulas lemma2_1 fixedPointBound	Exterior trace in an ONB
 lemma4_3	13	4.10	refuted	lemma4_3_refuted		Lemma 4.3 · all permutations
-cycleBound	13	4.11	open			Cycles of length ≥ 2
-fixedPointBound	13	4.10	repair		cycleBound	Diagonal sums for fixed points
-lemma4_4	13	4.8 4.9 4.12	open		proposition4_2 wedgeExpansion minorDifferentiation lemma4_1	Lemma 4.4 · exterior derivatives
-minorDifferentiation	13–14	4.13 4.14	open		lemma3_1 fixedPointBound traceFormulas	Differentiate each minor
-proposition4_5	14	4.6 4.15 4.16	open		proposition4_2 spectralExpansion lemma4_1	Proposition 4.5 · derivative series
-spectralExpansion	14	4.17 4.18	open		lemma4_4 fixedPointBound	Eigenbasis expansion
+cycleBound	13	4.11	proved	cycleBound_checked	fixedPointBound	Cycles of length ≥ 2
+fixedPointBound	13	4.10	proved	fixedPointBound_checked		Diagonal sums for fixed points
+lemma4_4	13	4.8 4.9 4.12	proved	lemma4_4_checked	lemma2_1 wedgeExpansion minorDifferentiation	Lemma 4.4 · exterior derivatives
+minorDifferentiation	13–14	4.13 4.14	proved	minorDifferentiation_checked	lemma2_1 kernelOperators fixedPointBound traceFormulas	Differentiate each minor
+proposition4_5	14	4.6 4.15 4.16	proved	proposition4_5_checked	proposition4_2 spectralExpansion lemma4_1 lemma4_4 multinomialSum summationBound	Proposition 4.5 · derivative series
+spectralExpansion	14	4.17 4.18	proved	spectralExpansion_checked	kernelOperators traceFormulas lemma4_4 fixedPointBound	Eigenbasis expansion
 eq4_19Printed	15	4.19	review		proposition4_5	Printed product of integrals
-integratedBound	15	4.19 2.6	repair		proposition4_5	Integrate the product
-proposition4_6	15	4.20	open		exponentialReduction exponentCases exponentGaps	Proposition 4.6 · product bound
-exponentialReduction	15	4.21-4.24	open		lemma4_1	Change variables to σ
-exponentCases	15–16	4.25-4.31	open		phasePeak	Five regions of M
-exponentGaps	16–17		open			Exponential gaps
-proposition4_7	17	4.32	open		higherSeriesBound summationBound	Proposition 4.7 · remainder sum
-multinomialSum	17		open			Multinomial estimate
-higherSeriesBound	17	4.33	open		integratedBound proposition4_6 multinomialSum	Factorial majorant
-summationBound	17		open			Sum the majorant
-weightedSummability	17–18		open		integratedBound proposition4_6 multinomialSum summationBound	Absolute integral majorant
-integratedSeries	18	2.5 2.6	open		weightedSummability wedgeExpansion	Integrate the derivative series
-decomposition	18		reduction	decomposition_of_expansion	truncation differentiatedExpansion integratedSeries leadingSplit	Exact moment decomposition
+integratedBound	15	4.19 2.6	proved	integratedBound_checked	proposition4_5 proposition4_6	Integrate the product
+proposition4_6	15	4.20	proved	proposition4_6_checked	exponentialReduction lemma4_1 exponentCases exponentGaps	Proposition 4.6 · product bound
+exponentialReduction	15	4.21-4.24	proved	exponentialReduction_checked	lemma4_1	Change variables to σ
+exponentCases	15–16	4.25-4.31	proved	exponentCases_checked	phasePeak	Five regions of M
+exponentGaps	16–17		proved	exponentGaps_checked		Exponential gaps
+proposition4_7	17	4.32	proved	proposition4_7_checked	higherSeriesBound summationBound	Proposition 4.7 · remainder sum
+multinomialSum	17		proved	multinomialSum_checked		Multinomial estimate
+higherSeriesBound	17	4.33	proved	higherSeriesBound_checked	integratedBound proposition4_6 multinomialSum summationBound	Factorial majorant
+summationBound	17		proved	summationBound_checked		Sum the majorant
+weightedSummability	17–18		proved	weightedSummability_checked	integratedBound proposition4_6 multinomialSum summationBound wedgeExpansion lemma4_4	Absolute integral majorant
+integratedSeries	18	2.5 2.6	proved	integratedSeries_checked	weightedSummability wedgeExpansion lemma4_4	Integrate the derivative series
+decomposition	18		proved	decomposition_checked	truncation differentiatedExpansion integratedSeries leadingSplit	Exact moment decomposition
 markovBound	18		proved	markovBound_checked	finiteMoments	Markov inequality
-eq5_1	18	5.1	reduction	eq5_1_of_moments	markovBound theorem1_2a	Upper bound for each p
+eq5_1	18	5.1	proved	eq5_1_checked	markovBound theorem1_2a	Upper bound for each p
 legendre	18		proved	legendre_checked		Optimize the cubic
-ldpUpper	18		reduction	upper_of_eq5_1	eq5_1 legendre	Optimized upper bound
+ldpUpper	18		proved	ldpUpper_checked	eq5_1 legendre	Optimized upper bound
 eq5_2	18	5.2	proved	eq5_2_checked	finiteMoments	Change of measure
 tiltedTails	18		proved	tiltedTails_checked	finiteMoments	Tilted Markov inequalities
-eq5_3	18	5.3	reduction	left_of_moments	tiltedTails theorem1_2a	Left tilted tail
-eq5_4	18	5.4	reduction	right_of_moments	tiltedTails theorem1_2a	Right tilted tail
+eq5_3	18	5.3	proved	eq5_3_checked	tiltedTails theorem1_2a	Left tilted tail
+eq5_4	18	5.4	proved	eq5_4_checked	tiltedTails theorem1_2a	Right tilted tail
 negativeExponents	18		proved	negativeExponents_checked		Choose a common tilt
-tiltedConcentration	18		reduction	concentration_of_tails	eq5_3 eq5_4 negativeExponents	Mass of the tilted window
-lowerWithSlack	18		reduction	slack_of_concentration	eq5_2 tiltedConcentration theorem1_2a	Lower bound with ε
-ldpLower	18		reduction	lower_of_slack	lowerWithSlack	Limit as ε decreases to zero
+tiltedConcentration	18		proved	tiltedConcentration_checked	eq5_3 eq5_4 negativeExponents	Mass of the tilted window
+lowerWithSlack	18		proved	lowerWithSlack_checked	eq5_2 tiltedConcentration theorem1_2a	Lower bound with ε
+ldpLower	18		proved	ldpLower_checked	lowerWithSlack	Limit as ε decreases to zero
