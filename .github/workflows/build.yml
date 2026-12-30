@@ -3,6 +3,10 @@ name: Build and verify
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - README.md
+      - PROOFS.md
+      - docs/kpz-corrections.pdf
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,12 +15,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: "2"

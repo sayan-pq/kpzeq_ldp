@@ -92,8 +92,10 @@ The full build passed locally. Lean reported only `propext`,
 
 ## Automated verification
 
-Both workflows run on pushes to `main`, pull requests targeting `main`
-and manual dispatch. The badges above link to the latest runs.
+Both workflows run on pull requests targeting `main`, manual dispatch, and
+pushes to `main`. Pushes that change only the README, proof notes, or
+correction PDF leave existing verification runs in place. The badges link
+to the workflow histories, including queued and running jobs.
 
 - [**Build and verify**](.github/workflows/build.yml) — [Audit.lean](Verification/Audit.lean) checks compiled
   project declarations, including private lemmas, for `sorry` placeholders,
