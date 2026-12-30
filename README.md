@@ -1,7 +1,7 @@
 # Fractional moments of the stochastic heat equation in Lean
 
-[![Lean v4.37.0-rc2](https://img.shields.io/badge/Lean-v4.37.0--rc2-3b82b8)](lean-toolchain)
-[![80 verified proofs](https://img.shields.io/badge/Proofs-80%20verified-2e8540)](graph/index.md)
+[![Build and verify](https://github.com/sayan-pq/kpzeq_ldp/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sayan-pq/kpzeq_ldp/actions/workflows/build.yml)
+[![Comparators](https://github.com/sayan-pq/kpzeq_ldp/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/sayan-pq/kpzeq_ldp/actions/workflows/comparators.yml)
 
 Lean formalization of the main results of *Fractional Moments of the Stochastic
 Heat Equation* by Sayan Das and Li-Cheng Tsai. Numbering follows
@@ -103,18 +103,18 @@ The full build passed locally. Lean reported only `propext`,
 
 ## Automated verification
 
-The default build runs the audit and the statement comparisons. The graph
-check runs separately.
+Both workflows run on pushes to `main`, pull requests targeting `main`
+and manual dispatch. The badges above link to the latest runs.
 
-- **Build and verify** — [Audit.lean](Verification/Audit.lean) checks compiled
+- [**Build and verify**](.github/workflows/build.yml) — [Audit.lean](Verification/Audit.lean) checks compiled
   project declarations, including private lemmas, for `sorry` placeholders,
   local axioms and dependencies outside the three permitted axioms.
-- **Comparators** — [Compare.lean](Verification/Compare.lean) checks
+- [**Comparators**](.github/workflows/comparators.yml) — [Compare.lean](Verification/Compare.lean) checks
   definitional equality with the [independent statements](Verification/Reference.lean)
   of (1.6)–(1.9). Both formulations share the upstream noise, heat kernel,
   Airy and Fredholm primitives. The audit checks the unconditional proofs
   against these reference types.
-- **Dependency graph** — [graph.py](scripts/graph.py) checks all 14 original
+- **Dependency graph** — The build workflow runs [graph.py](scripts/graph.py) to check all 14 original
   source files against the [frozen manifest](Verification/frozen.sha256)
   from [commit 9e8ef1b](https://github.com/sayan-pq/kpzeq_ldp/commit/9e8ef1b3a0130e6e2d90235754ff83b26c5e2b58).
   It verifies coverage, acyclicity, witness types and axiom dependencies

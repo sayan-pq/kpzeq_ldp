@@ -1,0 +1,43 @@
+name: Comparators
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Set up hskpz_bulk and its pinned Mathlib cache
+        run: bash scripts/setup.sh
+      - name: Build the proof library and reference statements
+        run: lake build KPZLDP Verification.Reference Verification.Compare
+      - name: Compare the theorem statements
+        run: lake env lean Verification/Compare.lean
+      - name: Check the unconditional proofs and their axiom dependencies
+        run: lake env lean Verification/Audit.lean
