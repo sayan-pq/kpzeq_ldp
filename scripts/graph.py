@@ -1,4 +1,4 @@
-"""Check the Das–Tsai statement inventory against the built library and render the DAG."""
+"""Verify the correction note and the original counterexamples. Render the corrected DAG."""
 from collections import Counter
 import csv
 import hashlib
@@ -13,13 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT / "graph"
 COLORS = {
     "proved": ("#def6ed", "#107256"),
-    "reduction": ("#dceaff", "#2555a0"),
-    "open": ("#f8fafc", "#475569"),
     "cited": ("#efe6ff", "#674498"),
-    "repair": ("#fff3ce", "#90590d"),
-    "refuted": ("#ffe3e4", "#ad2438"),
-    "review": ("#ffede0", "#9e4813"),
-    "heuristic": ("#f2f0ed", "#695f58"),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -44,10 +38,11 @@ def read_rows():
     for key, deps in edges.items():
         if len(set(deps)) != len(deps) or set(deps) - nodes.keys():
             raise ValueError(f"Bad prerequisites for {key}: {deps}")
-        if any(nodes[dep]["status"] in {"refuted", "review"} for dep in deps):
-            raise ValueError(f"{key} relies on a disputed display")
+        status = nodes[key]["status"]
+        if status not in COLORS or bool(nodes[key]["witness"]) != (status == "proved"):
+            raise ValueError(f"Invalid evidence for {key}")
     for key in TopologicalSorter(edges).static_order():
-        if nodes[key]["status"] in {"proved", "refuted"}:
+        if nodes[key]["status"] == "proved":
             missing = [dep for dep in edges[key] if nodes[dep]["status"] != "proved"]
             if missing:
                 raise ValueError(f"Unproved prerequisites of {key}: {missing}")
@@ -70,7 +65,21 @@ def read_rows():
     return nodes, edges
 
 
-def locate_declarations(nodes):
+def read_corrections(nodes):
+    with (GRAPH / "corrections.tsv").open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    if [row["item"] for row in rows] != [str(i) for i in range(1, 8)]:
+        raise ValueError("Expected the seven corrections in note order")
+    for field in ("printed", "refutation", "corrected"):
+        if len({row[field] for row in rows}) != len(rows):
+            raise ValueError(f"Duplicate {field} in the correction note")
+    for row in rows:
+        if row["printed"] in nodes or nodes.get(row["corrected"], {}).get("status") != "proved":
+            raise ValueError(f"Expected a proved replacement for {row['printed']}")
+    return rows
+
+
+def locate_declarations(nodes, corrections):
     locations = {}
     statements = set()
     for path in sorted((ROOT / "KPZLDP").glob("*.lean")):
@@ -81,12 +90,13 @@ def locate_declarations(nodes):
                 locations[name] = f"../KPZLDP/{path.name}#L{line}"
                 if text.startswith(f"def {name} : Prop :="):
                     statements.add(name)
-    if statements != nodes.keys():
-        raise ValueError(f"Statement inventory mismatch: {statements ^ nodes.keys()}")
+    expected = nodes.keys() | {row["printed"] for row in corrections}
+    if statements != expected:
+        raise ValueError(f"Statement inventory mismatch: {statements ^ expected}")
     return locations
 
 
-def check_lean(nodes, edges):
+def check_lean(nodes, corrections):
     commands = ["import KPZLDP", "open KPZLDP",
                 "example : theorem1_2aStar → theorem1_2 := main_of_star",
                 "example : theorem1_2a → theorem1_2b := ldp_of_moments"]
@@ -122,22 +132,25 @@ def check_lean(nodes, edges):
     # The counterexamples specialize the quantified spaces to Type 0.
     levels = {"lemma1_4": ".{0}", "fractionalPositive": ".{0}", "remark1_1": ".{0}",
               "lemma4_3": ".{0,0}", "cycleBound": ".{0,0}", "fixedPointBound": ".{0,0}"}
+
+    def prop(name):
+        return name + levels.get(name, "")
+
     for name, row in nodes.items():
-        status, witness = row["status"], row["witness"]
-        if status not in COLORS or bool(witness) != (status in {"proved", "refuted", "reduction"}):
-            raise ValueError(f"Invalid evidence for {name}")
-        statement = name + levels.get(name, "")
-        commands.append(f"example : Prop := {statement}")
+        commands.append(f"example : Prop := {prop(name)}")
         audited.add(name)
-        if witness:
-            goal = statement
-            if status == "refuted":
-                goal = "¬ " + statement
-            if status == "reduction":
-                required = [dep for dep in edges[name] if nodes[dep]["status"] != "proved"]
-                goal = " → ".join(required + [name])
-            commands.append(f"example : {goal} := {witness}")
+        if witness := row["witness"]:
+            commands.append(f"example : {prop(name)} := {witness}")
             audited.add(witness)
+
+    # The order and types in the map must match the single Lean theorem for the note.
+    conjunction = " ∧ ".join(prop(row["corrected"]) for row in corrections)
+    commands.append(f"example : {conjunction} := correctionNote_checked")
+    audited.update({"correctionNote_checked", "zeroMoment_integral"})
+    for row in corrections:
+        name, witness = row["printed"], row["refutation"]
+        commands.append(f"example : ¬ {prop(name)} := {witness}")
+        audited.update({name, witness})
     commands.extend(f"#print axioms KPZLDP.{name}" for name in sorted(audited))
     result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, text=True,
                             input="\n".join(commands) + "\n", capture_output=True)
@@ -156,53 +169,93 @@ def check_lean(nodes, edges):
         raise ValueError(f"Incomplete axiom audit: {audited ^ checked}")
 
 
-def render(nodes, edges, locations):
+def render(nodes, edges, locations, corrections):
+    by_name = {row["corrected"]: row for row in corrections}
+    pdf = "../docs/kpz-corrections.pdf"
+
+    def link(name):
+        return f"[{name}]({locations[name]})"
+
+    def note_link(row):
+        return f"[Note {row['item']}]({pdf}#page={row['note_page']})"
+
     dot = [
         "digraph DasTsai {",
         '  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.25, ranksep=0.55, '
         'fontname="DejaVu Sans", fontsize=16, labelloc=t, label="Das–Tsai  ·  1910.09271v2'
-        '  |  Prerequisites point to results"];',
+        '  |  Corrected proof dependencies  ·  Numbers 1–7 follow the correction note"];',
         '  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", '
         'fontsize=11, margin="0.12,0.08", penwidth=1.2];',
         '  edge [color="#8795a8", arrowsize=0.6];',
     ]
     table = [
-        "# Statement index", "",
-        "The page and equation numbers refer to [arXiv v2](https://arxiv.org/pdf/1910.09271v2). "
-        "Arrows in the [graph](dependencies.svg) run from prerequisites to results. "
-        "See the [status key](../README.md#reading-the-graph).", "",
-        "| Paper | Page | Equations | Lean proposition | Status and evidence |",
-        "| --- | --- | --- | --- | --- |",
+        "# Corrected statement index", "",
+        "Page and equation numbers follow [arXiv v2](https://arxiv.org/pdf/1910.09271v2). "
+        "The [dependency graph](dependencies.svg) incorporates all seven items in the "
+        f"[correction note]({pdf}). Lean checks them together in {link('correctionNote_checked')}.", "",
+        "## Corrections", "",
+        "| Note | Corrected statement | Lean proof |",
+        "| --- | --- | --- |",
     ]
+    archive = [
+        "# Original formulations", "",
+        "Each row pairs a printed formulation from [arXiv v2](https://arxiv.org/pdf/1910.09271v2) "
+        f"with its checked counterexample and the replacement in the [correction note]({pdf}). "
+        "The [proof graph](dependencies.svg) uses the corrected statements. The audit checks both versions.", "",
+        "| Note | Original formulation | Proof of negation | Corrected statement |",
+        "| --- | --- | --- | --- |",
+    ]
+    for row in corrections:
+        name = row["corrected"]
+        table.append(f"| {note_link(row)} | {link(name)} | {link(nodes[name]['witness'])} |")
+        archive.append(f"| {note_link(row)} | {link(row['printed'])} | {link(row['refutation'])} "
+                       f"| {link(name)} |")
+    table.extend([
+        "", f"For the omitted endpoint of Lemma 1.4, {link('zeroMoment_integral')} identifies "
+        "the integral with the probability of a positive value. "
+        "The [original formulations](printed.md) have a separate record of the counterexamples.",
+        "", "## All statements", "",
+        "Arrows run from prerequisites to results. See the [status key](../README.md#reading-the-graph).", "",
+        "| Paper | Page | Equations | Lean proposition | Status and evidence |",
+        "| --- | --- | --- | --- |",
+    ])
     for name, row in nodes.items():
         status, witness = row["status"], row["witness"]
         fill, border = COLORS[status]
         eq = row["equations"].replace(" ", ", ").replace("-", "–").replace("–int", "-int")
         paper = row["paper"]
-        caption = paper + "\n" + (eq + "  ·  " if eq else "") + status
+        note = by_name.get(name)
+        prefix = f"Note {note['item']}  ·  " if note else ""
+        caption = paper + "\n" + prefix + (eq + "  ·  " if eq else "") + status
+        # A dark green fill makes the seven proved replacements easy to find at low zoom.
+        ink = border
+        if note:
+            fill, ink = border, "white"
         label = json.dumps(caption, ensure_ascii=False)
         dot.append(f'  "{name}" [label={label}, tooltip="KPZLDP.{name}", '
-                   f'fillcolor="{fill}", color="{border}", fontcolor="{border}"];')
-        proof = f" [{witness}]({locations[witness]})" if witness else ""
-        table.append(f'| {paper} | {row["page"]} | {eq} | [{name}]({locations[name]}) | {status}{proof} |')
+                   f'fillcolor="{fill}", color="{border}", fontcolor="{ink}"];')
+        proof = " " + link(witness) if witness else ""
+        if note:
+            paper = note_link(note) + " · " + paper
+        table.append(f'| {paper} | {row["page"]} | {eq} | {link(name)} | {status}{proof} |')
     # Align the background and discussion with related steps of the long proof.
     # These are layout constraints only. They introduce no extra dependencies.
     aligned = [
-        "airyPrimitive phasePeak eq1_15Printed",
+        "airyPrimitive phasePeak",
         "airyBounds variationalFamily",
         "phaseGap saddleEstimates remark1_1 nonuniqueness variationalRate",
-        "lemma2_2 truncatedSaddle gaussianCutoff",
-        "lemma2_3 eq2_23Printed kernelCalculus lemma2_1",
+        "lemma2_2 truncatedSaddle eq2_23Corrected gaussianCutoff",
+        "lemma2_3 kernelCalculus lemma2_1",
         "kernelOperators continuousVersion remark2_4",
-        "integralRemainder positiveSHE mildEquation deltaInitial",
-        "lemma3_1 eq3_5Printed lowerTailSpeed mildUniqueness",
-        "traceFormulas fixedPointBound lemma4_3",
-        "traceSplit eq4_5Printed cycleBound betaIntegral",
+        "eq3_5Corrected positiveSHE mildEquation deltaInitial",
+        "integralRemainder lowerTailSpeed mildUniqueness",
+        "traceFormulas fixedPointBound lemma3_1",
+        "traceSplit cycleBound betaIntegral",
         "lemma4_1 minorDifferentiation wedgeExpansion proposition4_2 leadingIntegral",
         "lemma4_4 fredholmInput leadingTail",
-        "spectralExpansion smoothedIdentities gueLimit lemma1_4 finiteMoments multinomialSum summationBound",
+        "spectralExpansion smoothedIdentities gueLimit finiteMoments multinomialSum summationBound",
         "proposition4_5 exponentialReduction exponentCases exponentGaps fractionalPositive",
-        "proposition4_6 eq4_19Printed proposition3_2",
+        "proposition4_6 proposition3_2",
         "integratedBound differentiatedExpansion truncation leadingSplit",
         "weightedSummability higherSeriesBound firstError",
         "integratedSeries proposition4_7",
@@ -228,19 +281,29 @@ def render(nodes, edges, locations):
     source = "\n".join(dot) + "\n"
     svg = subprocess.run(["dot", "-Tsvg"], input=source, text=True, capture_output=True, check=True).stdout
     root = ET.fromstring(svg)
-    elements = Counter(group.get("class") for group in root.iter("{http://www.w3.org/2000/svg}g"))
-    if elements["node"] != len(nodes) or elements["edge"] != sum(map(len, edges.values())):
+    # Check the actual SVG graph, including the direction of each prerequisite.
+    groups = list(root.iter("{http://www.w3.org/2000/svg}g"))
+
+    def titles(kind):
+        return Counter(g.findtext("{http://www.w3.org/2000/svg}title")
+                       for g in groups if g.get("class") == kind)
+
+    arrows = [f"{dep}->{name}" for name, deps in edges.items() for dep in deps]
+    if titles("node") != Counter(nodes.keys()) or titles("edge") != Counter(arrows):
         raise ValueError("Rendered graph differs from source")
     (GRAPH / "dependencies.dot").write_text(source)
     (GRAPH / "dependencies.svg").write_text(svg)
     (GRAPH / "index.md").write_text("\n".join(table) + "\n")
-    print(f'Checked {elements["node"]} statements and {elements["edge"]} edges')
+    (GRAPH / "printed.md").write_text("\n".join(archive) + "\n")
+    print(f"Checked {len(corrections)} corrections and their original counterexamples")
+    print(f"Checked {len(nodes)} statements and {len(arrows)} edges")
     print(dict(Counter(row["status"] for row in nodes.values())))
 
 
 if __name__ == "__main__":
     verify_frozen()
     nodes, edges = read_rows()
-    locations = locate_declarations(nodes)
-    check_lean(nodes, edges)
-    render(nodes, edges, locations)
+    corrections = read_corrections(nodes)
+    locations = locate_declarations(nodes, corrections)
+    check_lean(nodes, corrections)
+    render(nodes, edges, locations, corrections)

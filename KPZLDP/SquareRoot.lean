@@ -60,8 +60,10 @@ theorem lemma2_1_checked : lemma2_1 := by
 
 theorem kernelOperators_checked : kernelOperators := kernelOperators_of_gram lemma2_1_checked
 theorem traceFormulas_checked : traceFormulas := traceFormulas_of_gram lemma2_1_checked
+theorem eq3_5Corrected_checked : eq3_5Corrected :=
+  eq3_5Corrected_of_gram kernelOperators_checked lemma2_1_checked
 theorem integralRemainder_checked : integralRemainder :=
-  integralRemainder_of_gram kernelOperators_checked lemma2_1_checked
+  integralRemainder_of_corrected eq3_5Corrected_checked
 theorem eq3_5_refuted : ¬ eq3_5Printed := Taylor.incompatible integralRemainder_checked
 theorem lemma3_1_checked : lemma3_1 := lemma3_1_of_gram lemma2_1_checked
 theorem leadingIntegral_checked : leadingIntegral := leadingIntegral_of_formulas traceFormulas_checked

@@ -37,21 +37,24 @@ cutoffs are fixed.
 
 ### Reading the graph
 
-Each arrow points from a prerequisite to a result that uses it. The
-[163 hand-curated arrows](graph/statements.tsv) follow the paper’s proof
-structure. The Fredholm expansion separates the leading term in §3 from
+The [corrected graph](graph/dependencies.svg) follows the
+[correction note](docs/kpz-corrections.pdf). The seven dark green nodes are numbered
+**Note 1** through **Note 7**. The [statement index](graph/index.md#corrections)
+links each item to its Lean proof. Lean checks all seven together in
+[`correctionNote_checked`](KPZLDP/Corrections.lean).
+
+The graph contains **82 proved statements** (green) and **2 background
+citations** (purple). Neither [the lower-tail speed in (1.4)](KPZLDP/Model.lean#L60)
+nor [the Gaussian polymer comparison in Remark 1.1](KPZLDP/Discussion.lean#L24)
+is a premise of any proof. The index covers all 94 numbered displays,
+(1.6-int), and supporting steps.
+
+The [158 hand-curated arrows](graph/statements.tsv) point from prerequisites
+to results. The Fredholm expansion separates the leading term in §3 from
 the higher exterior powers in §4. Their bounds give the moment limit.
 Markov’s inequality and exponential tilting then give the two sides of
 the upper-tail limit in §5. The [smoothed asymptotic](KPZLDP/Proxy.lean)
 in §1.1 follows from that limit and the exterior trace estimates.
-
-The index covers all 94 numbered displays, (1.6-int), and supporting steps.
-Of 89 frozen propositions, **80 are proved** (green), **7 are refuted**
-(red) and **2 are cited** (purple). See [Source discrepancies](#source-discrepancies)
-for the correction note. The two background results,
-[the lower-tail speed in (1.4)](KPZLDP/Model.lean#L60) and
-[the Gaussian polymer comparison in Remark 1.1](KPZLDP/Discussion.lean#L24),
-remain statement-only. Neither is a premise of any proof.
 
 <details>
 <summary>Mathematical conventions</summary>
@@ -109,8 +112,10 @@ to the workflow histories, including queued and running jobs.
   source files against the [frozen manifest](Verification/frozen.sha256)
   from [commit 9e8ef1b](https://github.com/sayan-pq/kpzeq_ldp/commit/9e8ef1b3a0130e6e2d90235754ff83b26c5e2b58).
   It verifies coverage, acyclicity, witness types and axiom dependencies
-  before rendering the graph. It rejects unproved prerequisites for any
-  proof or refutation.
+  before rendering the graph. Each proved node must have proved prerequisites.
+  The [correction map](graph/corrections.tsv) pairs the seven replacements
+  with their [original formulations](graph/printed.md), which Lean checks
+  separately.
 
 To rerun the checks after building, use
 

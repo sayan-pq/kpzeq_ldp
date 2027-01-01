@@ -24,6 +24,7 @@ example : fredholmInput → Reference.refined := refined_of_fredholm
 example : Reference.main := theorem1_2_checked
 example : Reference.refined := theorem1_2aStar_checked
 
+#print axioms correctionNote_checked
 #print axioms theorem1_2aStar_checked
 #print axioms theorem1_2_checked
 

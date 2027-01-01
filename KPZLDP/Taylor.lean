@@ -80,18 +80,35 @@ theorem abs_remainder (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (n : ℕ) (t
   have hc : |sign n s z| = 1 := by rcases sign_cases n s z with he|he <;> simp [he]
   rwa [abs_mul,hc,one_mul,abs_of_nonneg (integral_nonneg fun _ ↦ abs_nonneg _)] at h
 
+/-- The linear weight integrates to half the interval length in either orientation. -/
+theorem weight_integral (hne : s ≠ z) :
+    (∫ u in Ioo (min s z) (max s z), |(z-u)/(z-s)|) = |z-s|/2 := by
+  have hh : (∫ u in Ioo (min s z) (max s z), |(z-u)/(z-s)|) =
+      ∫ u in Ioo (min s z) (max s z), (z-u)/(z-s) :=
+    setIntegral_congr_fun measurableSet_Ioo (fun _ hu ↦ abs_of_nonneg (ratio hu).1)
+  rw [hh, integral_div, Measure.restrict_congr_set Ioo_ae_eq_Ioc,
+    ← intervalIntegral.integral_of_le min_le_max,
+    intervalIntegral.integral_comp_sub_left (fun u : ℝ ↦ u) z, integral_id]
+  have hn := sub_ne_zero.mpr hne.symm
+  rcases lt_or_gt_of_ne hne with h|h
+  · rw [min_eq_left h.le, max_eq_right h.le, abs_of_pos (sub_pos.mpr h)]
+    field_simp
+    ring
+  · rw [min_eq_right h.le, max_eq_left h.le, abs_of_neg (sub_neg.mpr h)]
+    field_simp
+    ring
+
 theorem err_bound (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (n : ℕ) (t r : ℝ) :
-    |err n s z t r| ≤ ((n+2).factorial:ℝ) * exp ((n+2)*r*t) * |z-s| := by
-  rw [abs_remainder hs hz hne]
-  have h : volume.real (Ioo (min s z) (max s z)) = |z-s| := by
-    rw [Real.volume_real_Ioo,max_sub_min_eq_abs,max_eq_left (abs_nonneg _)]
-  rw [← h]
-  refine (le_abs_self _).trans ?_
-  rw [← Real.norm_eq_abs]
-  refine norm_setIntegral_le_of_norm_le_const measure_Ioo_lt_top (fun x hx ↦ ?_)
-  rw [Real.norm_eq_abs,abs_abs,remainder,abs_mul,abs_of_nonneg (ratio hx).1]
-  apply (mul_le_of_le_one_left (abs_nonneg _) (ratio hx).2).trans
-  simpa using jet_bound ((le_min hs hz).trans (le_of_lt hx.1)) (n := n+2) (by omega) t r
+    |err n s z t r| ≤ ((n+2).factorial:ℝ) * exp ((n+2)*r*t) * (|z-s|/2) := by
+  rw [abs_remainder hs hz hne, ← weight_integral hne, ← integral_const_mul]
+  have hi : IntegrableOn (fun u : ℝ ↦ |(z-u)/(z-s)|) (Ioo (min s z) (max s z)) :=
+    (show Continuous (fun u : ℝ ↦ |(z-u)/(z-s)|) by fun_prop).integrableOn_Icc.mono_set
+      Ioo_subset_Icc_self
+  apply integral_mono_of_nonneg (Eventually.of_forall fun _ ↦ abs_nonneg _) (hi.const_mul _)
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+  rw [remainder, abs_mul, mul_comm]
+  apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
+  simpa using jet_bound ((le_min hs hz).trans (le_of_lt hu.1)) (n := n+2) (by omega) t r
 
 theorem err_continuous (hs : 0 ≤ s) (hz : 0 ≤ z) (n : ℕ) (t : ℝ) :
     Continuous (err n s z t) :=
@@ -128,12 +145,12 @@ theorem mass {d : ℝ} (hd : 0 < d) (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z
       (x+scale t*r)^2) = Φ (scale t*r) from (shifted_Airy_sq _).2]
   ring
 
-theorem mass_bound (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (ht : 0 < t) (n : ℕ) :
-    taylorMass 1 n s z t ≤ ((n+2).factorial:ℝ)/1 * scale t * |z-s| *
+theorem mass_bound_half (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (ht : 0 < t) (n : ℕ) :
+    taylorMass 1 n s z t ≤ ((n+2).factorial:ℝ)/2 * scale t * |z-s| *
       (∫ r, airyWeight (n+2) t r) := by
-  rw [mass one_pos hs hz hne,div_one,div_one,
-    show ((n+2).factorial:ℝ) * scale t * |z-s| =
-      scale t * (((n+2).factorial:ℝ) * |z-s|) by ring,mul_assoc]
+  rw [mass one_pos hs hz hne,div_one,
+    show ((n+2).factorial:ℝ)/2 * scale t * |z-s| =
+      scale t * (((n+2).factorial:ℝ)/2 * |z-s|) by ring,mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (scale_pos ht).le
   rw [← integral_const_mul]
   refine integral_mono (abs_err_int hs hz ht n)
@@ -142,6 +159,22 @@ theorem mass_bound (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (ht : 0 < t) (n
   unfold airyWeight
   ring
 
+/-- Recover the earlier, coarser bound used by the Schatten limit argument. -/
+theorem weaken_mass_bound (ht : 0 < t) (n : ℕ)
+    (h : taylorMass 1 n s z t ≤ ((n+2).factorial:ℝ)/2 * scale t * |z-s| *
+      (∫ r, airyWeight (n+2) t r)) :
+    taylorMass 1 n s z t ≤ ((n+2).factorial:ℝ)/1 * scale t * |z-s| *
+      (∫ r, airyWeight (n+2) t r) := by
+  apply h.trans
+  have hh := scale_pos ht
+  have hi : 0 ≤ ∫ r, airyWeight ((n:ℝ)+2) t r := integral_nonneg fun r ↦ airyWeight_nonneg _ _ r
+  gcongr
+  norm_num
+
+theorem mass_bound (hs : 0 ≤ s) (hz : 0 ≤ z) (hne : s ≠ z) (ht : 0 < t) (n : ℕ) :
+    taylorMass 1 n s z t ≤ ((n+2).factorial:ℝ)/1 * scale t * |z-s| *
+      (∫ r, airyWeight (n+2) t r) :=
+  weaken_mass_bound ht n (mass_bound_half hs hz hne ht n)
 
 theorem masses_differ :
     taylorMass 2 0 1 2 1 < taylorMass 1 0 1 2 1 := by

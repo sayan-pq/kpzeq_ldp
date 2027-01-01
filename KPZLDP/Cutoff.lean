@@ -1,5 +1,6 @@
 module
 
+public import KPZLDP.CorrectionStatements
 public import KPZLDP.Leading
 public import KPZLDP.Exponents
 
@@ -103,5 +104,52 @@ theorem truncatedSaddle_of_bounds (ha : airyBounds) : truncatedSaddle := by
     dsimp only [g]
     rw [← div_mul_eq_mul_div]
     exact mul_le_mul_of_nonneg_right (jacobian_bound ht x) (exp_pos _).le
+
+
+/-- On the small-cutoff interval the phase gap dominates q(b²-x²)/2.
+This factorization integrates the derivative bound in note 3 exactly. -/
+theorem eq2_23Corrected_checked : eq2_23Corrected := by
+  intro q t b hq ht hb
+  have gap (x : ℝ) (hx : x ∈ Icc 0 b) :
+      q/2*(b-x)^2 ≤ q/2*(b^2-x^2) ∧ q/2*(b^2-x^2) ≤ phase q b - phase q x := by
+    have h₁ := sub_nonneg.mpr hx.2
+    have h₂ : 0 ≤ q-4*b := by linarith [hb.2]
+    have h₃ := hx.1
+    have h₄ := hb.1
+    constructor
+    · apply mul_le_mul_of_nonneg_left _ (by positivity)
+      nlinarith [mul_nonneg h₃ h₁]
+    · apply sub_nonneg.mp
+      rw [show phase q b - phase q x - q/2*(b^2-x^2) =
+        (b-x)*((q-4*b)*(b+x)/2 + 2/3*(b-x)*(b+2*x)) by unfold phase; ring]
+      positivity
+  refine ⟨gap, ?_, ?_⟩
+  · let g := fun u : ℝ ↦ exp (-(q*t/2)*u^2)
+    have hi : Integrable g := integrable_exp_neg_mul_sq (by positivity)
+    have hsub : (∫ x in Icc 0 b, g (b-x)) = ∫ u in Icc 0 b, g u := by
+      rw [integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc,
+        ← intervalIntegral.integral_of_le hb.1, ← intervalIntegral.integral_of_le hb.1,
+        intervalIntegral.integral_comp_sub_left g b, sub_self, sub_zero]
+    calc
+      _ ≤ ∫ x in Icc 0 b, exp (t*phase q b) * g (b-x) := by
+        have hc : Continuous (fun x ↦ exp (t*phase q x)) := by unfold phase; fun_prop
+        refine setIntegral_mono_on hc.integrableOn_Icc
+          (((integrable_comp_sub_left g b).mpr hi).const_mul _).integrableOn
+          measurableSet_Icc (fun x hx ↦ ?_)
+        rw [show g (b-x) = exp (-(q*t/2)*(b-x)^2) from rfl, ← exp_add, exp_le_exp]
+        have h := gap x hx
+        linarith only [mul_le_mul_of_nonneg_left (h.1.trans h.2) ht.le]
+      _ = exp (t*phase q b) * ∫ u in Icc 0 b, g u := by rw [integral_const_mul, hsub]
+      _ ≤ _ := by
+        rw [← integral_Ici_eq_integral_Ioi]
+        apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
+        exact setIntegral_mono_set hi.integrableOn (Eventually.of_forall fun _ ↦ (exp_pos _).le)
+          (Eventually.of_forall fun _ hx ↦ hx.1)
+  · rw [integral_gaussian_Ioi, mul_comm]
+    congr 1
+    symm
+    apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
+    rw [div_pow, sq_sqrt (by positivity)]
+    field_simp
 
 end KPZLDP

@@ -1,0 +1,8 @@
+item	note_page	printed	refutation	corrected
+1	1	eq1_15Printed	eq1_15_refuted	variationalFamily
+2	1	lemma1_4	lemma1_4_refuted	fractionalPositive
+3	1	eq2_23Printed	eq2_23_refuted	eq2_23Corrected
+4	2	eq3_5Printed	eq3_5_refuted	eq3_5Corrected
+5	2	eq4_5Printed	eq4_5_refuted	traceSplit
+6	3	lemma4_3	lemma4_3_refuted	fixedPointBound
+7	3	eq4_19Printed	eq4_19_refuted	integratedBound

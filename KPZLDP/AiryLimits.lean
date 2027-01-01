@@ -119,12 +119,24 @@ private theorem near_cutoff (h : truncatedSaddle) {q₀ : ℝ} (hq₀ : 0 < q₀
     ∃ C : ℝ, 0 < C ∧ ∀ t q b : ℝ, 0 < t → q₀ ≤ q → b ∈ Icc 0 (q/2) →
       (∫ r in Icc 0 (b^2), airyWeight q t r) ≤ C*t^(-5/6 : ℝ)*exp (t*phase q b) := by
   obtain ⟨D,hD,hd⟩ := h
-  obtain ⟨G,hG,hg⟩ := gaussianCutoff_checked
+  obtain ⟨G₀,hG₀,hg⟩ := gaussianCutoff_checked
+  let G := max (π/2) G₀
+  have hG : 0 < G := hG₀.trans_le (le_max_right _ _)
   refine ⟨D*√(G/q₀),by positivity,?_⟩
   intro t q b ht hq hb
   have hq' := hq₀.trans_le hq
   obtain ⟨hi,_,hi',_⟩ := hd q t b hq' ht hb
-  obtain ⟨h₁,h₂,h₃⟩ := hg q t b hq' ht hb
+  have cutoff : (∫ x in Icc 0 b, exp (t*phase q x)) ≤ √(G/(q*t))*exp (t*phase q b) := by
+    by_cases hsmall : b ≤ q/4
+    · obtain ⟨_, h₁, h₂⟩ := eq2_23Corrected_checked q t b hq' ht ⟨hb.1,hsmall⟩
+      refine (h₁.trans_eq h₂).trans ?_
+      rw [mul_assoc 2, div_mul_eq_div_div π]
+      have : π/2 ≤ G := le_max_left _ _
+      gcongr
+    · obtain ⟨h₁,h₂,h₃⟩ := hg q t b hq' ht hb
+      refine ((h₁.trans h₂).trans h₃).trans ?_
+      have : G₀ ≤ G := le_max_right _ _
+      gcongr
   have hs : √(G/(q*t)) ≤ √(G/q₀)*t^(-(1/2) : ℝ) := by
     rw [div_mul_eq_div_div, sqrt_div (by positivity), rpow_neg ht.le, ← sqrt_eq_rpow,
       ← div_eq_mul_inv]
@@ -132,7 +144,7 @@ private theorem near_cutoff (h : truncatedSaddle) {q₀ : ℝ} (hq₀ : 0 < q₀
   have he : t^(-5/6 : ℝ) = t^(-1/3 : ℝ)*t^(-(1/2) : ℝ) := by
     rw [← rpow_add ht]; norm_num
   refine hi.trans ((mul_le_mul_of_nonneg_left (hi'.trans
-    (mul_le_mul_of_nonneg_left (((h₁.trans h₂).trans h₃).trans
+    (mul_le_mul_of_nonneg_left (cutoff.trans
       (mul_le_mul_of_nonneg_right hs (exp_pos _).le)) (by positivity))) hD.le).trans_eq ?_)
   rw [he]; ring
 

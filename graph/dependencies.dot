@@ -1,5 +1,5 @@
 digraph DasTsai {
-  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=16, labelloc=t, label="Das–Tsai  ·  1910.09271v2  |  Prerequisites point to results"];
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=16, labelloc=t, label="Das–Tsai  ·  1910.09271v2  |  Corrected proof dependencies  ·  Numbers 1–7 follow the correction note"];
   node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.12,0.08", penwidth=1.2];
   edge [color="#8795a8", arrowsize=0.6];
   "mildEquation" [label="Mild SHE\n1.1  ·  proved", tooltip="KPZLDP.mildEquation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
@@ -22,11 +22,9 @@ digraph DasTsai {
   "smoothedIdentities" [label="Gumbel smoothing\n1.12, 1.13  ·  proved", tooltip="KPZLDP.smoothedIdentities", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "proxyAsymptotic" [label="Smoothed exponential rate\nproved", tooltip="KPZLDP.proxyAsymptotic", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "variationalRate" [label="Rate solves the supremum problem\n1.14  ·  proved", tooltip="KPZLDP.variationalRate", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq1_15Printed" [label="Printed signs\n1.15  ·  refuted", tooltip="KPZLDP.eq1_15Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "variationalFamily" [label="Sufficient family with positive rate\n1.15  ·  proved", tooltip="KPZLDP.variationalFamily", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "variationalFamily" [label="Positive rate and tangent bound\nNote 1  ·  1.15  ·  proved", tooltip="KPZLDP.variationalFamily", fillcolor="#107256", color="#107256", fontcolor="white"];
   "nonuniqueness" [label="Infinitely many rates\n1.14, 1.15  ·  proved", tooltip="KPZLDP.nonuniqueness", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "lemma1_4" [label="Lemma 1.4 · literal endpoint\n1.16  ·  refuted", tooltip="KPZLDP.lemma1_4", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "fractionalPositive" [label="Positive target exponent\n1.16  ·  proved", tooltip="KPZLDP.fractionalPositive", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "fractionalPositive" [label="Lemma 1.4 · positive exponent\nNote 2  ·  1.16  ·  proved", tooltip="KPZLDP.fractionalPositive", fillcolor="#107256", color="#107256", fontcolor="white"];
   "finiteMoments" [label="Finite SHE moments\nproved", tooltip="KPZLDP.finiteMoments", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "truncation" [label="Truncation at one\n2.1, 2.2  ·  proved", tooltip="KPZLDP.truncation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "firstError" [label="First error bound\n2.3  ·  proved", tooltip="KPZLDP.firstError", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
@@ -40,14 +38,14 @@ digraph DasTsai {
   "lemma2_3" [label="Lemma 2.3 · truncated integral\n2.20  ·  proved", tooltip="KPZLDP.lemma2_3", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "remark2_4" [label="Remark 2.4 · improved power\n2.20  ·  proved", tooltip="KPZLDP.remark2_4", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "truncatedSaddle" [label="Truncation and mean value\n2.21, 2.22  ·  proved", tooltip="KPZLDP.truncatedSaddle", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq2_23Printed" [label="Printed linear estimate\n2.23  ·  refuted", tooltip="KPZLDP.eq2_23Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
+  "eq2_23Corrected" [label="Small cutoff · half-Gaussian bound\nNote 3  ·  2.23  ·  proved", tooltip="KPZLDP.eq2_23Corrected", fillcolor="#107256", color="#107256", fontcolor="white"];
   "phaseGap" [label="Quadratic gap on both regions\n2.24  ·  proved", tooltip="KPZLDP.phaseGap", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "gaussianCutoff" [label="Gaussian cutoff\n2.25  ·  proved", tooltip="KPZLDP.gaussianCutoff", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "kernelCalculus" [label="Kernel rescaling and jets\n3.1–3.4  ·  proved", tooltip="KPZLDP.kernelCalculus", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "kernelOperators" [label="Trace class and signed positivity\nproved", tooltip="KPZLDP.kernelOperators", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lemma3_1" [label="Lemma 3.1 · Schatten derivative\nproved", tooltip="KPZLDP.lemma3_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq3_5Printed" [label="Printed Taylor factor\n3.5, 3.6  ·  refuted", tooltip="KPZLDP.eq3_5Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "integralRemainder" [label="Integral remainder with factor one\n3.5, 3.6  ·  proved", tooltip="KPZLDP.integralRemainder", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "eq3_5Corrected" [label="Full Taylor remainder · half in the bound\nNote 4  ·  3.5, 3.6  ·  proved", tooltip="KPZLDP.eq3_5Corrected", fillcolor="#107256", color="#107256", fontcolor="white"];
+  "integralRemainder" [label="Consequence for the Schatten limit\n3.5, 3.6  ·  proved", tooltip="KPZLDP.integralRemainder", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "traceFormulas" [label="Diagonal traces\n3.7, 3.8  ·  proved", tooltip="KPZLDP.traceFormulas", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "leadingSplit" [label="Leading term split\n2.5, 3.9, 3.10  ·  proved", tooltip="KPZLDP.leadingSplit", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "proposition3_2" [label="Proposition 3.2 · leading bounds\n3.11, 3.12  ·  proved", tooltip="KPZLDP.proposition3_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
@@ -55,19 +53,16 @@ digraph DasTsai {
   "leadingIntegral" [label="Leading integral\n3.13  ·  proved", tooltip="KPZLDP.leadingIntegral", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "leadingTail" [label="Leading tail estimates\n3.15, 3.16  ·  proved", tooltip="KPZLDP.leadingTail", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lemma4_1" [label="Lemma 4.1 · trace bounds\n4.1, 4.2  ·  proved", tooltip="KPZLDP.lemma4_1", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "traceSplit" [label="Split and bound the logistic tail\n4.3–4.5  ·  proved", tooltip="KPZLDP.traceSplit", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq4_5Printed" [label="Printed logistic equality\n4.5  ·  refuted", tooltip="KPZLDP.eq4_5Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
+  "traceSplit" [label="Upper bound for the weighted Airy tail\nNote 5  ·  4.3–4.5  ·  proved", tooltip="KPZLDP.traceSplit", fillcolor="#107256", color="#107256", fontcolor="white"];
   "proposition4_2" [label="Proposition 4.2 · sum criterion\nproved", tooltip="KPZLDP.proposition4_2", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "wedgeExpansion" [label="Exterior trace in an ONB\n4.7  ·  proved", tooltip="KPZLDP.wedgeExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "lemma4_3" [label="Lemma 4.3 · all permutations\n4.10  ·  refuted", tooltip="KPZLDP.lemma4_3", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
   "cycleBound" [label="Cycles of length ≥ 2\n4.11  ·  proved", tooltip="KPZLDP.cycleBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "fixedPointBound" [label="Diagonal sums for fixed points\n4.10  ·  proved", tooltip="KPZLDP.fixedPointBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "fixedPointBound" [label="Lemma 4.3 · fixed points use diagonal sums\nNote 6  ·  4.10  ·  proved", tooltip="KPZLDP.fixedPointBound", fillcolor="#107256", color="#107256", fontcolor="white"];
   "lemma4_4" [label="Lemma 4.4 · exterior derivatives\n4.8, 4.9, 4.12  ·  proved", tooltip="KPZLDP.lemma4_4", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "minorDifferentiation" [label="Differentiate each minor\n4.13, 4.14  ·  proved", tooltip="KPZLDP.minorDifferentiation", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "proposition4_5" [label="Proposition 4.5 · derivative series\n4.6, 4.15, 4.16  ·  proved", tooltip="KPZLDP.proposition4_5", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "spectralExpansion" [label="Eigenbasis expansion\n4.17, 4.18  ·  proved", tooltip="KPZLDP.spectralExpansion", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  "eq4_19Printed" [label="Printed product of integrals\n4.19  ·  refuted", tooltip="KPZLDP.eq4_19Printed", fillcolor="#ffe3e4", color="#ad2438", fontcolor="#ad2438"];
-  "integratedBound" [label="Integrate the product\n4.19, 2.6  ·  proved", tooltip="KPZLDP.integratedBound", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
+  "integratedBound" [label="One integral of the trace product\nNote 7  ·  4.19, 2.6  ·  proved", tooltip="KPZLDP.integratedBound", fillcolor="#107256", color="#107256", fontcolor="white"];
   "proposition4_6" [label="Proposition 4.6 · product bound\n4.20  ·  proved", tooltip="KPZLDP.proposition4_6", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "exponentialReduction" [label="Change variables to σ\n4.21–4.24  ·  proved", tooltip="KPZLDP.exponentialReduction", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "exponentCases" [label="Five regions of M\n4.25–4.31  ·  proved", tooltip="KPZLDP.exponentCases", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
@@ -91,21 +86,21 @@ digraph DasTsai {
   "tiltedConcentration" [label="Mass of the tilted window\nproved", tooltip="KPZLDP.tiltedConcentration", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "lowerWithSlack" [label="Lower bound with ε\nproved", tooltip="KPZLDP.lowerWithSlack", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
   "ldpLower" [label="Limit as ε decreases to zero\nproved", tooltip="KPZLDP.ldpLower", fillcolor="#def6ed", color="#107256", fontcolor="#107256"];
-  { rank=same; airyPrimitive; phasePeak; eq1_15Printed; }
+  { rank=same; airyPrimitive; phasePeak; }
   { rank=same; airyBounds; variationalFamily; }
   { rank=same; phaseGap; saddleEstimates; remark1_1; nonuniqueness; variationalRate; }
-  { rank=same; lemma2_2; truncatedSaddle; gaussianCutoff; }
-  { rank=same; lemma2_3; eq2_23Printed; kernelCalculus; lemma2_1; }
+  { rank=same; lemma2_2; truncatedSaddle; eq2_23Corrected; gaussianCutoff; }
+  { rank=same; lemma2_3; kernelCalculus; lemma2_1; }
   { rank=same; kernelOperators; continuousVersion; remark2_4; }
-  { rank=same; integralRemainder; positiveSHE; mildEquation; deltaInitial; }
-  { rank=same; lemma3_1; eq3_5Printed; lowerTailSpeed; mildUniqueness; }
-  { rank=same; traceFormulas; fixedPointBound; lemma4_3; }
-  { rank=same; traceSplit; eq4_5Printed; cycleBound; betaIntegral; }
+  { rank=same; eq3_5Corrected; positiveSHE; mildEquation; deltaInitial; }
+  { rank=same; integralRemainder; lowerTailSpeed; mildUniqueness; }
+  { rank=same; traceFormulas; fixedPointBound; lemma3_1; }
+  { rank=same; traceSplit; cycleBound; betaIntegral; }
   { rank=same; lemma4_1; minorDifferentiation; wedgeExpansion; proposition4_2; leadingIntegral; }
   { rank=same; lemma4_4; fredholmInput; leadingTail; }
-  { rank=same; spectralExpansion; smoothedIdentities; gueLimit; lemma1_4; finiteMoments; multinomialSum; summationBound; }
+  { rank=same; spectralExpansion; smoothedIdentities; gueLimit; finiteMoments; multinomialSum; summationBound; }
   { rank=same; proposition4_5; exponentialReduction; exponentCases; exponentGaps; fractionalPositive; }
-  { rank=same; proposition4_6; eq4_19Printed; proposition3_2; }
+  { rank=same; proposition4_6; proposition3_2; }
   { rank=same; integratedBound; differentiatedExpansion; truncation; leadingSplit; }
   { rank=same; weightedSummability; higherSeriesBound; firstError; }
   { rank=same; integratedSeries; proposition4_7; }
@@ -165,6 +160,7 @@ digraph DasTsai {
   "lemma2_2" -> "lemma2_3";
   "saddleEstimates" -> "lemma2_3";
   "truncatedSaddle" -> "lemma2_3";
+  "eq2_23Corrected" -> "lemma2_3";
   "gaussianCutoff" -> "lemma2_3";
   "saddleEstimates" -> "remark2_4";
   "lemma2_2" -> "remark2_4";
@@ -177,11 +173,10 @@ digraph DasTsai {
   "lemma2_2" -> "kernelOperators";
   "kernelOperators" -> "lemma3_1";
   "integralRemainder" -> "lemma3_1";
-  "kernelCalculus" -> "eq3_5Printed";
-  "integralRemainder" -> "eq3_5Printed";
-  "kernelOperators" -> "integralRemainder";
-  "lemma2_1" -> "integralRemainder";
-  "lemma2_2" -> "integralRemainder";
+  "kernelOperators" -> "eq3_5Corrected";
+  "lemma2_1" -> "eq3_5Corrected";
+  "lemma2_2" -> "eq3_5Corrected";
+  "eq3_5Corrected" -> "integralRemainder";
   "lemma2_1" -> "traceFormulas";
   "kernelCalculus" -> "traceFormulas";
   "lemma2_2" -> "traceFormulas";
@@ -208,7 +203,6 @@ digraph DasTsai {
   "lemma2_3" -> "traceSplit";
   "airyPrimitive" -> "traceSplit";
   "phasePeak" -> "traceSplit";
-  "airyPrimitive" -> "eq4_5Printed";
   "kernelOperators" -> "wedgeExpansion";
   "traceFormulas" -> "wedgeExpansion";
   "lemma2_1" -> "wedgeExpansion";
@@ -218,6 +212,7 @@ digraph DasTsai {
   "wedgeExpansion" -> "lemma4_4";
   "minorDifferentiation" -> "lemma4_4";
   "lemma2_1" -> "minorDifferentiation";
+  "lemma3_1" -> "minorDifferentiation";
   "kernelOperators" -> "minorDifferentiation";
   "fixedPointBound" -> "minorDifferentiation";
   "traceFormulas" -> "minorDifferentiation";
@@ -231,11 +226,6 @@ digraph DasTsai {
   "traceFormulas" -> "spectralExpansion";
   "lemma4_4" -> "spectralExpansion";
   "fixedPointBound" -> "spectralExpansion";
-  "fredholmInput" -> "eq4_19Printed";
-  "spectralExpansion" -> "eq4_19Printed";
-  "traceSplit" -> "eq4_19Printed";
-  "lemma3_1" -> "eq4_19Printed";
-  "multinomialSum" -> "eq4_19Printed";
   "proposition4_5" -> "integratedBound";
   "proposition4_6" -> "integratedBound";
   "exponentialReduction" -> "proposition4_6";

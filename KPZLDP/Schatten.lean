@@ -1,6 +1,7 @@
 module
 
 public import KPZLDP.Taylor
+public import KPZLDP.CorrectionStatements
 
 /-! Apply Lemma 2.1 to the remainder, then pass from Schatten 1 to every u ≥ 1. -/
 @[expose] public section
@@ -83,9 +84,17 @@ theorem diff_mass (h : kernelOperators) (hg : lemma2_1) (hs : 0 ≤ s) (hz : 0 �
 
 end Taylor
 
-theorem integralRemainder_of_gram (h : kernelOperators) (hg : lemma2_1) : integralRemainder :=
+theorem eq3_5Corrected_of_gram (h : kernelOperators) (hg : lemma2_1) : eq3_5Corrected :=
   fun n _ _ _ hs hz hne ht ↦ ⟨Taylor.diff_mass h hg hs.le hz.le hne ht n,
-    Taylor.mass_bound hs.le hz.le hne ht n⟩
+    Taylor.mass_bound_half hs.le hz.le hne ht n⟩
+
+theorem integralRemainder_of_corrected (h : eq3_5Corrected) : integralRemainder := by
+  intro n s z t hs hz hne ht
+  obtain ⟨he,hb⟩ := h n s z t hs hz hne ht
+  exact ⟨he,Taylor.weaken_mass_bound ht n hb⟩
+
+theorem integralRemainder_of_gram (h : kernelOperators) (hg : lemma2_1) : integralRemainder :=
+  integralRemainder_of_corrected (eq3_5Corrected_of_gram h hg)
 
 theorem printed_factor_incompatible_with_gram (hg : lemma2_1) : ¬ eq3_5Printed :=
   Taylor.incompatible (integralRemainder_of_gram (kernelOperators_of_gram hg) hg)

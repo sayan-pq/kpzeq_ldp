@@ -19,11 +19,9 @@ fredholmInput	4	1.10 1.11	proved	fredholmInput_checked	mildEquation deltaInitial
 smoothedIdentities	4–5	1.12 1.13	proved	smoothedIdentities_checked	fredholmInput positiveSHE wedgeExpansion	Gumbel smoothing
 proxyAsymptotic	5		proved	proxyAsymptotic_checked	smoothedIdentities wedgeExpansion lemma4_1 ldpLower	Smoothed exponential rate
 variationalRate	5	1.14	proved	variationalRate_checked	variationalFamily	Rate solves the supremum problem
-eq1_15Printed	5	1.15	refuted	eq1_15_refuted		Printed signs
-variationalFamily	5	1.15	proved	variationalFamily_checked	phasePeak	Sufficient family with positive rate
+variationalFamily	5	1.15	proved	variationalFamily_checked	phasePeak	Positive rate and tangent bound
 nonuniqueness	5	1.14 1.15	proved	nonuniqueness_checked	variationalFamily	Infinitely many rates
-lemma1_4	5	1.16	refuted	lemma1_4_refuted		Lemma 1.4 · literal endpoint
-fractionalPositive	5	1.16	proved	fractionalPositive_checked		Positive target exponent
+fractionalPositive	5	1.16	proved	fractionalPositive_checked		Lemma 1.4 · positive exponent
 finiteMoments	5–6		proved	finiteMoments_checked	positiveSHE	Finite SHE moments
 truncation	6	2.1 2.2	proved	truncation_checked	fractionalPositive finiteMoments positiveSHE	Truncation at one
 firstError	6	2.3	proved	firstError_checked	positiveSHE	First error bound
@@ -34,17 +32,17 @@ airyBounds	7	2.8 2.9	proved	airyBounds_checked	airyPrimitive	Two-sided Airy esti
 phasePeak	7	2.10 2.11	proved	phasePeak_checked		Cubic maximum
 lemma2_2	7	2.12	proved	lemma2_2_checked	saddleEstimates	Lemma 2.2 · full integral
 saddleEstimates	8	2.13-2.19	proved	saddleEstimates_checked	phasePeak airyBounds	Three saddle regions
-lemma2_3	9	2.20	proved	lemma2_3_checked	lemma2_2 saddleEstimates truncatedSaddle gaussianCutoff	Lemma 2.3 · truncated integral
+lemma2_3	9	2.20	proved	lemma2_3_checked	lemma2_2 saddleEstimates truncatedSaddle eq2_23Corrected gaussianCutoff	Lemma 2.3 · truncated integral
 remark2_4	9	2.20	proved	remark2_4_checked	saddleEstimates lemma2_2 gaussianCutoff truncatedSaddle	Remark 2.4 · improved power
 truncatedSaddle	9	2.21 2.22	proved	truncatedSaddle_checked	airyBounds	Truncation and mean value
-eq2_23Printed	9	2.23	refuted	eq2_23_refuted		Printed linear estimate
+eq2_23Corrected	9	2.23	proved	eq2_23Corrected_checked		Small cutoff · half-Gaussian bound
 phaseGap	9	2.24	proved	phaseGap_checked		Quadratic gap on both regions
 gaussianCutoff	9	2.25	proved	gaussianCutoff_checked	phaseGap	Gaussian cutoff
 kernelCalculus	9–10	3.1-3.4	proved	kernelCalculus_checked		Kernel rescaling and jets
 kernelOperators	10		proved	kernelOperators_checked	kernelCalculus lemma2_1 lemma2_2	Trace class and signed positivity
 lemma3_1	10		proved	lemma3_1_checked	kernelOperators integralRemainder	Lemma 3.1 · Schatten derivative
-eq3_5Printed	10	3.5 3.6	refuted	eq3_5_refuted	kernelCalculus integralRemainder	Printed Taylor factor
-integralRemainder	10	3.5 3.6	proved	integralRemainder_checked	kernelOperators lemma2_1 lemma2_2	Integral remainder with factor one
+eq3_5Corrected	10	3.5 3.6	proved	eq3_5Corrected_checked	kernelOperators lemma2_1 lemma2_2	Full Taylor remainder · half in the bound
+integralRemainder	10	3.5 3.6	proved	integralRemainder_checked	eq3_5Corrected	Consequence for the Schatten limit
 traceFormulas	10	3.7 3.8	proved	traceFormulas_checked	lemma2_1 kernelCalculus lemma2_2	Diagonal traces
 leadingSplit	10	2.5 3.9 3.10	proved	leadingSplit_checked	proposition3_2	Leading term split
 proposition3_2	11	3.11 3.12	proved	proposition3_2_checked	leadingIntegral lemma2_2 leadingTail	Proposition 3.2 · leading bounds
@@ -52,19 +50,16 @@ betaIntegral	11	3.14	proved	betaIntegral_checked		Beta evaluation
 leadingIntegral	11	3.13	proved	leadingIntegral_checked	traceFormulas betaIntegral lemma2_2 airyPrimitive	Leading integral
 leadingTail	11	3.15 3.16	proved	leadingTail_checked	leadingIntegral lemma2_2 lemma2_3 betaIntegral airyPrimitive	Leading tail estimates
 lemma4_1	11	4.1 4.2	proved	lemma4_1_checked	traceSplit lemma2_3 traceFormulas airyBounds phasePeak	Lemma 4.1 · trace bounds
-traceSplit	12	4.3-4.5	proved	traceSplit_checked	traceFormulas airyBounds lemma2_3 airyPrimitive phasePeak	Split and bound the logistic tail
-eq4_5Printed	12	4.5	refuted	eq4_5_refuted	airyPrimitive	Printed logistic equality
+traceSplit	12	4.3-4.5	proved	traceSplit_checked	traceFormulas airyBounds lemma2_3 airyPrimitive phasePeak	Upper bound for the weighted Airy tail
 proposition4_2	12		proved	proposition4_2_checked		Proposition 4.2 · sum criterion
 wedgeExpansion	12	4.7	proved	wedgeExpansion_checked	kernelOperators traceFormulas lemma2_1 fixedPointBound	Exterior trace in an ONB
-lemma4_3	13	4.10	refuted	lemma4_3_refuted		Lemma 4.3 · all permutations
 cycleBound	13	4.11	proved	cycleBound_checked	fixedPointBound	Cycles of length ≥ 2
-fixedPointBound	13	4.10	proved	fixedPointBound_checked		Diagonal sums for fixed points
+fixedPointBound	13	4.10	proved	fixedPointBound_checked		Lemma 4.3 · fixed points use diagonal sums
 lemma4_4	13	4.8 4.9 4.12	proved	lemma4_4_checked	lemma2_1 wedgeExpansion minorDifferentiation	Lemma 4.4 · exterior derivatives
-minorDifferentiation	13–14	4.13 4.14	proved	minorDifferentiation_checked	lemma2_1 kernelOperators fixedPointBound traceFormulas	Differentiate each minor
+minorDifferentiation	13–14	4.13 4.14	proved	minorDifferentiation_checked	lemma2_1 lemma3_1 kernelOperators fixedPointBound traceFormulas	Differentiate each minor
 proposition4_5	14	4.6 4.15 4.16	proved	proposition4_5_checked	proposition4_2 spectralExpansion lemma4_1 lemma4_4 multinomialSum summationBound	Proposition 4.5 · derivative series
 spectralExpansion	14	4.17 4.18	proved	spectralExpansion_checked	kernelOperators traceFormulas lemma4_4 fixedPointBound	Eigenbasis expansion
-eq4_19Printed	15	4.19	refuted	eq4_19_refuted	fredholmInput spectralExpansion traceSplit lemma3_1 multinomialSum	Printed product of integrals
-integratedBound	15	4.19 2.6	proved	integratedBound_checked	proposition4_5 proposition4_6	Integrate the product
+integratedBound	15	4.19 2.6	proved	integratedBound_checked	proposition4_5 proposition4_6	One integral of the trace product
 proposition4_6	15	4.20	proved	proposition4_6_checked	exponentialReduction lemma4_1 exponentCases exponentGaps	Proposition 4.6 · product bound
 exponentialReduction	15	4.21-4.24	proved	exponentialReduction_checked	lemma4_1	Change variables to σ
 exponentCases	15–16	4.25-4.31	proved	exponentCases_checked	phasePeak	Five regions of M
