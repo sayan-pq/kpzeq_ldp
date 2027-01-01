@@ -7,6 +7,13 @@ Lean formalization of the main results of *Fractional Moments of the Stochastic
 Heat Equation* by Sayan Das and Li-Cheng Tsai. Numbering follows
 [arXiv version 2](https://arxiv.org/pdf/1910.09271v2).
 
+## Source discrepancies
+
+While formalizing the paper in Lean, we found that it needed some minor corrections.
+**All main theorems and their conclusions remain intact.**
+
+[Correction note (PDF)](docs/kpz-corrections.pdf)
+
 ## Verified results
 
 All declarations below are in the `KPZLDP` namespace. Import
@@ -66,13 +73,6 @@ in §1.1 follows from that limit and the exterior trace estimates.
 - Remark 1.1 uses the cited one-dimensional simple-walk Gaussian polymer as background. Remark 2.4 is interpreted as the possibility of improving the power 5/6 in (2.20). The printed cross-reference there points to (2.12), whose power is 7/6.
 
 </details>
-
-## Source discrepancies
-
-While formalizing the paper in Lean, we found that it needed some minor corrections.
-**All main theorems and their conclusions remain intact.**
-
-[Correction note (PDF)](docs/kpz-corrections.pdf)
 
 ## Build and verification
 
